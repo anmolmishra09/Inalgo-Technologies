@@ -508,30 +508,7 @@ function Home() {
   }, []);
 
 
-  /*
-   * ==========================================================================
-   * VIDEO ACCESSIBLE CONTROLS
-   * ==========================================================================
-   */
-
-  const toggleVideoPlayback = async () => {
-    const video = videoRef.current;
-
-    if (!video) {
-      return;
-    }
-
-    try {
-      if (video.paused) {
-        await video.play();
-      } else {
-        video.pause();
-      }
-    } catch {
-      // Browser restrictions are handled silently.
-    }
-  };
-
+  
 
 
   /*
