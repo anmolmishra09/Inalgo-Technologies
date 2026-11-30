@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 
@@ -8,7 +8,7 @@ import './App.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
-import SplashScreen from './components/SplashScreen';
+// import SplashScreen from './components/SplashScreen';
 
 import Home from './pages/Home';
 import About from './pages/About';
@@ -34,27 +34,20 @@ const GOOGLE_CLIENT_ID =
   'YOUR_GOOGLE_CLIENT_ID_HERE';
 
 function App() {
-  const [loading, setLoading] = useState(true);
-
   return (
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <Router>
 
         {/* Splash Screen */}
-        {loading && (
+        {/* {loading && (
           <SplashScreen
             duration={2800}
             onComplete={() => setLoading(false)}
           />
-        )}
+        )} */}
 
         {/* Main Application */}
-        <div
-          className="App"
-          style={{
-            visibility: loading ? 'hidden' : 'visible',
-          }}
-        >
+        <div className="App">
           <ScrollProgress />
 
           <Header />
