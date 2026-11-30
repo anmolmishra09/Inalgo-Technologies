@@ -1078,31 +1078,26 @@ function Home() {
 
     </div>
 
-    <div className="video-container">
-      <video
-        ref={videoRef}
-        className="hover-video"
-        src={heroVideo}
-        poster={heroImage}
-        autoPlay
-        muted={isVideoMuted}
-        loop
-        playsInline
-        preload="auto"
-        tabIndex={0}
-        aria-label="Inalgo AI infrastructure demonstration. Press Enter or Space to play or pause."
-        onClick={toggleVideoPlayback}
-        onKeyDown={(event) => {
-          if (
-            event.key === "Enter" ||
-            event.key === " "
-          ) {
-            event.preventDefault();
-            toggleVideoPlayback();
-          }
-        }}
-      />
-    </div>
+    
+
+<div className="video-container">
+  <video
+    ref={videoRef}
+    className="hover-video"
+    src={heroVideo}
+    poster={heroImage}
+    controls
+    muted={false}
+    loop
+    playsInline
+    preload="metadata"
+    controlsList="nodownload"
+    aria-label="Inalgo AI infrastructure demonstration"
+  >
+    Your browser does not support HTML video.
+  </video>
+</div>
+
 
   </div>
 </section>
