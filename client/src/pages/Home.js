@@ -1829,18 +1829,19 @@ function Home() {
           ACTIVE SECTION STATUS
       ====================================================================== */}
 
-      {/* <span
-        className="sr-only"
-        aria-live="polite"
-      >
-        Current section:{" "}
-        {
-          NAV_SECTIONS.find(
-            (section) =>
-              section.id === activeSection
-          )?.label || "Home"
-        }
-      </span> */}
+     {/* ACTIVE SECTION STATUS */}
+
+<span
+  className="sr-only"
+  aria-live="polite"
+>
+  Current section:{" "}
+  {
+    NAV_SECTIONS.find(
+      (section) => section.id === activeSection
+    )?.label || "Home"
+  }
+</span>
 
     </main>
     </>
