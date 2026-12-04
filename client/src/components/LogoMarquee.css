@@ -1,53 +1,73 @@
-/* ================= LOGO MARQUEE SECTION ================= */
+/* ==========================================================================
+   LOGO MARQUEE SECTION — DARK GLASSMORPHISM THEME
+   Aligned with Header.css, Home.css & Footer.css (#0A0B0E, #111318, #FF7829)
+   ========================================================================== */
 
 .logo-marquee-section {
-  padding: 5.5rem 1.5rem;
-  background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, #f8fafc 70%);
   position: relative;
+  padding: 4.5rem 1.25rem;
+  background: transparent;
   overflow: hidden;
+  font-family: var(--font-body, "Inter", sans-serif);
 }
 
-/* Dynamic Ambient Glow */
-.logo-marquee-section::before {
-  content: "";
-  position: absolute;
-  top: -100px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
-  pointer-events: none;
-  animation: pulseGlow 8s ease-in-out infinite alternate;
+.logo-marquee-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
 }
 
 /* ================= HEADER ================= */
 
 .logo-marquee-header {
   text-align: center;
-  margin-bottom: 3.5rem;
-  position: relative;
-  z-index: 2;
-  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  margin-bottom: 2.75rem;
+}
+
+.logo-marquee-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(245, 243, 240, 0.04);
+  border: 1px solid rgba(245, 243, 240, 0.08);
+  color: #a88bef;
+  font-family: var(--font-heading, "Space Grotesk", sans-serif);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.marquee-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff7829;
+  box-shadow: 0 0 8px #ff7829;
 }
 
 .logo-marquee-title {
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.75rem;
-  background: linear-gradient(135deg, #0f172a 30%, #4f46e5 70%, #7c3aed 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  margin: 0 0 0.65rem;
+  font-family: var(--font-heading, "Space Grotesk", sans-serif);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #f5f3f0;
+}
+
+.marquee-accent-text {
+  color: #ff7829;
 }
 
 .logo-marquee-subtitle {
-  color: #334155;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  max-width: 580px;
   margin: 0 auto;
+  max-width: 560px;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #9ca3af;
 }
 
 /* ================= WRAPPER & TRACK ================= */
@@ -55,10 +75,21 @@
 .logo-marquee-wrapper {
   position: relative;
   overflow: hidden;
-  padding: 10px 0;
-  /* CSS Masking for Edge Fade */
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+  padding: 12px 0;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
 }
 
 .logo-marquee-track {
@@ -69,14 +100,13 @@
 
 .logo-marquee-content {
   display: flex;
-  gap: 2.5rem;
   align-items: center;
+  gap: 1.5rem;
   width: max-content;
-  animation: marqueeScroll 30s linear infinite;
+  animation: marqueeScroll 32s linear infinite;
   will-change: transform;
 }
 
-/* Pause Scrolling when Hovered */
 .logo-marquee-wrapper:hover .logo-marquee-content {
   animation-play-state: paused;
 }
@@ -85,41 +115,117 @@
 
 .logo-marquee-item {
   flex: 0 0 auto;
-  padding: 1.15rem 2rem;
+  min-width: 215px;
+  height: 76px;
+  padding: 0 1.65rem;
   border-radius: 16px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
-  cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(17, 19, 24, 0.78);
+  border: 1px solid rgba(245, 243, 240, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  text-decoration: none;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.35s ease;
 }
 
-/* Hover Interaction */
 .logo-marquee-item:hover {
-  transform: translateY(-6px) scale(1.03);
-  border-color: #8b5cf6;
-  box-shadow: 0 16px 32px -8px rgba(139, 92, 246, 0.2);
+  transform: translateY(-4px);
+  background: rgba(24, 27, 35, 0.95);
+  border-color: rgba(168, 139, 239, 0.4);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
 }
 
-/* ================= IMAGE LOGO ================= */
-
-.logo-marquee-image {
-  height: 42px;
-  width: auto;
-  object-fit: contain;
-  filter: grayscale(100%) opacity(0.5);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+/* Featured Client Highlight (AI GREEN EV) */
+.logo-marquee-item.is-featured-client {
+  border-color: rgba(74, 222, 128, 0.28);
+  background: linear-gradient(
+    145deg,
+    rgba(22, 163, 74, 0.08),
+    rgba(17, 19, 24, 0.88)
+  );
 }
 
-.logo-marquee-item:hover .logo-marquee-image {
-  filter: grayscale(0%) opacity(1);
-  transform: scale(1.08);
+.logo-marquee-item.is-featured-client:hover {
+  border-color: rgba(74, 222, 128, 0.65);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(34, 197, 94, 0.16);
 }
 
-/* ================= KEYFRAMES ================= */
+/* ================= AI GREEN EV CUSTOM LOCKUP ================= */
+
+.aigreenev-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aigreenev-mark {
+  width: 36px;
+  height: 32px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(34, 197, 94, 0.35));
+}
+
+.aigreenev-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.aigreenev-title {
+  font-family: var(--font-heading, "Space Grotesk", sans-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #f5f3f0;
+}
+
+.aigreenev-sub {
+  margin-top: 2px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #4ade80;
+}
+
+/* ================= STANDARD CLIENT WORDMARK ================= */
+
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.brand-wordmark-name {
+  font-family: var(--font-heading, "Space Grotesk", sans-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #f5f3f0;
+  transition: color 0.25s ease;
+}
+
+.logo-marquee-item:hover .brand-wordmark-name {
+  color: #ff7829;
+}
+
+.brand-wordmark-tag {
+  margin-top: 3px;
+  font-size: 0.68rem;
+  color: #6b7280;
+}
+
+/* ================= KEYFRAMES & RESPONSIVE ================= */
 
 @keyframes marqueeScroll {
   from {
@@ -130,46 +236,29 @@
   }
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulseGlow {
-  0% {
-    transform: translateX(-50%) scale(1);
-    opacity: 0.6;
-  }
-  100% {
-    transform: translateX(-50%) scale(1.15);
-    opacity: 0.9;
-  }
-}
-
-/* ================= RESPONSIVE DESIGN ================= */
-
 @media (max-width: 768px) {
   .logo-marquee-section {
-    padding: 4rem 1rem;
+    padding: 3.25rem 0.75rem;
   }
 
   .logo-marquee-content {
-    gap: 1.5rem;
-    animation-duration: 20s;
+    gap: 1rem;
+    animation-duration: 24s;
   }
 
   .logo-marquee-item {
-    padding: 0.85rem 1.35rem;
-    border-radius: 12px;
+    min-width: 185px;
+    height: 66px;
+    padding: 0 1.25rem;
+    border-radius: 13px;
   }
+}
 
-  .logo-marquee-image {
-    height: 32px;
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-content {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
   }
 }

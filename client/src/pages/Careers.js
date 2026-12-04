@@ -1,533 +1,770 @@
-import React, { useState } from 'react';
-import './Careers.css';
-import GlassButton from '../components/GlassButton';
-import SEO from '../components/SEO';
+import React, { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import SEO from "../components/SEO";
+import CTASection from "../components/CTASection";
+import "./Careers.css";
+
+const OPEN_POSITIONS = [
+  {
+    id: 1,
+    title: "Full Stack Developer",
+    department: "Engineering",
+    location: "Remote / Hybrid",
+    type: "Full-time",
+    experience: "0–2 years",
+    isFresher: true,
+    description:
+      "Build scalable web applications, SaaS platforms, and REST APIs using React, Next.js, Node.js, and PostgreSQL.",
+    requirements: [
+      "Strong proficiency in React, JavaScript (ES6+), and Node.js",
+      "Experience with PostgreSQL or MongoDB database design",
+      "Knowledge of RESTful APIs, authentication, and Git workflows",
+      "Familiarity with cloud deployment (AWS, Vercel, or Docker)",
+      "Strong analytical and problem-solving mindset",
+    ],
+  },
+  {
+    id: 2,
+    title: "React Native Developer",
+    department: "Engineering",
+    location: "Remote",
+    type: "Full-time",
+    experience: "0–2 years",
+    isFresher: true,
+    description:
+      "Create smooth cross-platform mobile applications for Android and iOS using React Native and Expo.",
+    requirements: [
+      "Hands-on experience with React Native and Expo Router",
+      "Understanding of mobile UI/UX patterns and responsive layouts",
+      "Integration of REST APIs, push notifications, and offline storage",
+      "Familiarity with Google Play Store & App Store build pipelines",
+      "Clean, modular component architecture",
+    ],
+  },
+  {
+    id: 3,
+    title: "UI/UX Designer",
+    department: "Design",
+    location: "Remote / Hybrid",
+    type: "Full-time",
+    experience: "0–2 years",
+    isFresher: true,
+    description:
+      "Design modern web interfaces, mobile app flows, brand identities, and reusable Figma design systems.",
+    requirements: [
+      "Proficiency in Figma, wireframing, and interactive prototyping",
+      "Portfolio showcasing web, mobile, or branding projects",
+      "Strong grasp of typography, color hierarchy, and accessibility",
+      "Ability to collaborate closely with frontend developers",
+      "Attention to micro-interactions and visual polish",
+    ],
+  },
+  {
+    id: 4,
+    title: "DevOps & Cloud Engineer",
+    department: "Operations",
+    location: "Remote",
+    type: "Full-time",
+    experience: "0–2 years",
+    isFresher: false,
+    description:
+      "Automate CI/CD pipelines, manage containerized workloads, and maintain high-availability cloud infrastructure.",
+    requirements: [
+      "Experience with Docker, Linux administration, and Nginx",
+      "Proficiency in CI/CD automation (GitHub Actions)",
+      "Working knowledge of AWS or Google Cloud services",
+      "Understanding of monitoring, logging, and SSL/security hardening",
+      "Scripting ability in Bash or Python",
+    ],
+  },
+  {
+    id: 5,
+    title: "AI / ML & Data Engineer",
+    department: "Analytics",
+    location: "Remote / Hybrid",
+    type: "Full-time",
+    experience: "0–2 years",
+    isFresher: true,
+    description:
+      "Build RAG pipelines, AI customer support agents, and data analytics workflows using Python and modern LLM frameworks.",
+    requirements: [
+      "Strong Python programming and FastAPI backend fundamentals",
+      "Familiarity with LLM orchestration (LangChain / LangGraph) and vector databases",
+      "Knowledge of SQL, Pandas, and data preprocessing pipelines",
+      "Understanding of model evaluation and prompt engineering",
+      "Eagerness to ship production AI features",
+    ],
+  },
+  {
+    id: 6,
+    title: "Digital Marketing & SEO Specialist",
+    department: "Marketing",
+    location: "Remote",
+    type: "Full-time",
+    experience: "0–2 years",
+    isFresher: true,
+    description:
+      "Plan and execute technical SEO, Google/Meta ad campaigns, and lead-generation funnels for client brands.",
+    requirements: [
+      "Practical understanding of On-Page, Off-Page, and Technical SEO",
+      "Experience with Google Search Console, GA4, and keyword research",
+      "Familiarity with Meta Ads Manager and Google Ads campaigns",
+      "Strong copywriting and campaign reporting skills",
+      "Data-driven focus on conversion rate optimization",
+    ],
+  },
+  {
+    id: 7,
+    title: "Junior Frontend Developer",
+    department: "Engineering",
+    location: "Remote / Hybrid",
+    type: "Full-time",
+    experience: "0 years (Fresher)",
+    isFresher: true,
+    description:
+      "Kickstart your frontend engineering career building responsive interfaces with mentorship from senior engineers.",
+    requirements: [
+      "Solid foundation in semantic HTML5, modern CSS3, and JavaScript",
+      "Basic familiarity with React components, hooks, and routing",
+      "Understanding of responsive mobile-first design",
+      "Clean code habits and willingness to learn quickly",
+      "Good communication and teamwork skills",
+    ],
+  },
+  {
+    id: 8,
+    title: "Junior Python Developer",
+    department: "Engineering",
+    location: "Remote",
+    type: "Full-time",
+    experience: "0 years (Fresher)",
+    isFresher: true,
+    description:
+      "Develop backend APIs, automation scripts, and data integrations with hands-on guidance on real client projects.",
+    requirements: [
+      "Strong foundation in Python and object-oriented programming",
+      "Basic understanding of FastAPI, Flask, or Django",
+      "Knowledge of relational databases (PostgreSQL / MySQL)",
+      "Familiarity with Git and REST API testing",
+      "Proactive problem-solving attitude",
+    ],
+  },
+  {
+    id: 9,
+    title: "Trainee Software Engineer",
+    department: "Engineering",
+    location: "Noida / Hybrid",
+    type: "Full-time",
+    experience: "0 years (Fresher)",
+    isFresher: true,
+    description:
+      "Join our structured engineering onboarding program and contribute to full-stack web, CRM, and AI products.",
+    requirements: [
+      "B.Tech / BCA / B.Sc in Computer Science or equivalent technical background",
+      "Proficiency in at least one programming language (JS, Python, or Java)",
+      "Understanding of data structures, algorithms, and OOP",
+      "Strong analytical and debugging skills",
+      "Enthusiasm for building real-world software products",
+    ],
+  },
+  {
+    id: 10,
+    title: "Content Writer Intern",
+    department: "Marketing",
+    location: "Remote",
+    type: "Internship",
+    experience: "0 years (Fresher)",
+    isFresher: true,
+    description:
+      "Write clear, engaging technical blogs, website copy, case studies, and social media content.",
+    requirements: [
+      "Strong English writing, editing, and research skills",
+      "Basic understanding of SEO-friendly content structure",
+      "Ability to explain software and business concepts simply",
+      "Attention to detail and deadline consistency",
+      "Writing samples or blog links (preferred)",
+    ],
+  },
+  {
+    id: 11,
+    title: "UI/UX Design Intern",
+    department: "Design",
+    location: "Remote",
+    type: "Internship",
+    experience: "0 years (Fresher)",
+    isFresher: true,
+    description:
+      "Learn end-to-end product design by crafting wireframes, landing pages, and brand creatives alongside our design lead.",
+    requirements: [
+      "Basic working knowledge of Figma or Adobe Creative tools",
+      "Understanding of visual hierarchy, spacing, and color contrast",
+      "Sample UI screens, redesign concepts, or college design work",
+      "Curiosity and openness to iterative design feedback",
+      "Strong eye for modern web aesthetics",
+    ],
+  },
+];
+
+const BENEFITS = [
+  {
+    code: "01",
+    title: "Competitive Compensation",
+    description:
+      "Fair, transparent salary packages and performance incentives aligned with your skills and impact.",
+  },
+  {
+    code: "02",
+    title: "Remote & Hybrid Flexibility",
+    description:
+      "Work remotely or in hybrid mode with outcome-driven schedules and async collaboration.",
+  },
+  {
+    code: "03",
+    title: "Hands-On Mentorship",
+    description:
+      "Direct code reviews, architecture walkthroughs, and guidance from experienced builders.",
+  },
+  {
+    code: "04",
+    title: "Modern Tech Stack",
+    description:
+      "Ship real products using React, Next.js, Node.js, Python, FastAPI, PostgreSQL, and AI agents.",
+  },
+  {
+    code: "05",
+    title: "Fast Career Progression",
+    description:
+      "Merit-based growth path where ownership and delivery speed translate directly into leadership roles.",
+  },
+  {
+    code: "06",
+    title: "Learning & Certification Support",
+    description:
+      "Access to curated courses, developer tools, and continuous skill-upgradation resources.",
+  },
+];
+
+const DEPARTMENTS = [
+  "All",
+  "Engineering",
+  "Design",
+  "Analytics",
+  "Marketing",
+  "Operations",
+];
 
 function Careers() {
+  const [selectedDept, setSelectedDept] = useState("All");
+  const [freshersOnly, setFreshersOnly] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
   const [showModal, setShowModal] = useState(false);
   const [selectedPosition, setSelectedPosition] = useState(null);
+  const [submitted, setSubmitted] = useState(false);
+
   const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    experience: '',
-    portfolio: '',
+    fullName: "",
+    email: "",
+    phone: "",
+    experience: "",
+    portfolio: "",
     resume: null,
-    coverLetter: ''
+    coverLetter: "",
   });
+
+  const filteredPositions = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    return OPEN_POSITIONS.filter((pos) => {
+      const matchesDept =
+        selectedDept === "All" || pos.department === selectedDept;
+      const matchesFresher = !freshersOnly || Boolean(pos.isFresher);
+      const matchesSearch =
+        !query ||
+        [pos.title, pos.department, pos.location, pos.type, pos.description]
+          .join(" ")
+          .toLowerCase()
+          .includes(query);
+
+      return matchesDept && matchesFresher && matchesSearch;
+    });
+  }, [selectedDept, freshersOnly, searchQuery]);
 
   const openApplyForm = (position) => {
     setSelectedPosition(position);
+    setSubmitted(false);
     setShowModal(true);
-    document.body.style.overflow = 'hidden';
   };
 
   const closeApplyForm = () => {
     setShowModal(false);
     setSelectedPosition(null);
-    document.body.style.overflow = 'auto';
+    setSubmitted(false);
     setFormData({
-      fullName: '',
-      email: '',
-      phone: '',
-      experience: '',
-      portfolio: '',
+      fullName: "",
+      email: "",
+      phone: "",
+      experience: "",
+      portfolio: "",
       resume: null,
-      coverLetter: ''
+      coverLetter: "",
     });
   };
 
+  // Lock body scroll & support Escape key when modal is open
+  useEffect(() => {
+    if (!showModal) return undefined;
+
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        closeApplyForm();
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showModal]);
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
   const handleFileChange = (e) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      resume: e.target.files[0]
+      resume: e.target.files?.[0] || null,
     }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Here you would typically send the form data to your backend
-    console.log('Application submitted:', {
-      position: selectedPosition.title,
-      ...formData
-    });
-    alert(`Application submitted for ${selectedPosition.title}! We'll be in touch soon.`);
-    closeApplyForm();
+    setSubmitted(true);
   };
-
-  const openPositions = [
-    {
-      id: 1,
-      title: 'Full Stack Developer',
-      department: 'Engineering',
-      location: 'Remote / Hybrid',
-      type: 'Full-time',
-      experience: '0 years',
-      description: 'Build scalable web applications using React, Node.js, and modern technologies.',
-      requirements: [
-        'Strong proficiency in React and Node.js',
-        'Experience with MongoDB or PostgreSQL',
-        'Knowledge of RESTful APIs and GraphQL',
-        'Understanding of cloud platforms (AWS/Azure)',
-        'Excellent problem-solving skills'
-      ]
-    },
-    {
-      id: 2,
-      title: 'React Native Developer',
-      department: 'Engineering',
-      location: 'Remote',
-      type: 'Full-time',
-      experience: '0 years',
-      description: 'Create beautiful cross-platform mobile applications for iOS and Android.',
-      requirements: [
-        'Experience with React Native',
-        'Understanding of mobile UI/UX principles',
-        'Familiarity with native iOS and Android development',
-        'Knowledge of Redux or Context API',
-        'App Store and Play Store deployment experience'
-      ]
-    },
-    {
-      id: 3,
-      title: 'UI/UX Designer',
-      department: 'Design',
-      location: 'Remote / Hybrid',
-      type: 'Full-time',
-      experience: '0 years',
-      description: 'Design engaging user interfaces and create exceptional user experiences.',
-      requirements: [
-        'Proficiency in Figma, Adobe XD, or Sketch',
-        'Strong portfolio showcasing UI/UX work',
-        'Understanding of user-centered design principles',
-        'Experience with design systems',
-        'Excellent communication skills'
-      ]
-    },
-    {
-      id: 4,
-      title: 'DevOps Engineer',
-      department: 'Operations',
-      location: 'Remote',
-      type: 'Full-time',
-      experience: '0 years',
-      description: 'Streamline deployment processes and maintain cloud infrastructure.',
-      requirements: [
-        'Experience with Docker and Kubernetes',
-        'Proficiency in CI/CD tools (Jenkins, GitHub Actions)',
-        'Strong knowledge of AWS or Azure',
-        'Infrastructure as Code experience (Terraform)',
-        'Linux system administration skills'
-      ]
-    },
-    {
-      id: 5,
-      title: 'Data Scientist',
-      department: 'Analytics',
-      location: 'Remote / Hybrid',
-      type: 'Full-time',
-      experience: '0 years',
-      description: 'Analyze complex data sets and build machine learning models.',
-      requirements: [
-        'Strong Python programming skills',
-        'Experience with ML frameworks (TensorFlow, PyTorch)',
-        'Knowledge of statistical analysis',
-        'Proficiency in data visualization tools',
-        'Understanding of big data technologies'
-      ]
-    },
-    {
-      id: 6,
-      title: 'Digital Marketing Specialist',
-      department: 'Marketing',
-      location: 'Remote',
-      type: 'Full-time',
-      experience: '0 years',
-      description: 'Drive digital marketing campaigns and grow our online presence.',
-      requirements: [
-        'Experience with SEO and SEM',
-        'Knowledge of social media marketing',
-        'Familiarity with Google Analytics',
-        'Content creation skills',
-        'Strong analytical mindset'
-      ]
-    },
-    {
-      id: 7,
-      title: 'Junior Frontend Developer',
-      department: 'Engineering',
-      location: 'Remote / Hybrid',
-      type: 'Full-time',
-      experience: '0 years',
-      isFresher: true,
-      description: 'Start your career in web development! Learn and build modern web applications with mentorship.',
-      requirements: [
-        'Basic knowledge of HTML, CSS, and JavaScript',
-        'Familiarity with React or willingness to learn',
-        'Understanding of responsive design',
-        'Good problem-solving skills',
-        'Passion for coding and learning'
-      ]
-    },
-    {
-      id: 8,
-      title: 'Junior Python Developer',
-      department: 'Engineering',
-      location: 'Remote',
-      type: 'Full-time',
-      experience: '0 years',
-      isFresher: true,
-      description: 'Begin your journey in Python development with hands-on projects and guidance.',
-      requirements: [
-        'Strong foundation in Python programming',
-        'Basic understanding of OOP concepts',
-        'Knowledge of databases (SQL)',
-        'Eagerness to learn new technologies',
-        'Good communication skills'
-      ]
-    },
-    {
-      id: 9,
-      title: 'Trainee Software Engineer',
-      department: 'Engineering',
-      location: 'Bengaluru (On-site)',
-      type: 'Full-time',
-      experience: '0 years',
-      isFresher: true,
-      description: 'Join our training program and kickstart your software engineering career.',
-      requirements: [
-        'Bachelor\'s degree in Computer Science or related field',
-        'Knowledge of any programming language',
-        'Understanding of data structures and algorithms',
-        'Strong analytical and problem-solving skills',
-        'Team player with good learning attitude'
-      ]
-    },
-    {
-      id: 10,
-      title: 'Content Writer Intern',
-      department: 'Marketing',
-      location: 'Remote',
-      type: 'Internship',
-      experience: '0 years',
-      isFresher: true,
-      description: 'Create engaging content for our blog, social media, and marketing materials.',
-      requirements: [
-        'Excellent writing and communication skills',
-        'Basic understanding of SEO',
-        'Creativity and attention to detail',
-        'Ability to research and write on technical topics',
-        'Portfolio of writing samples (preferred)'
-      ]
-    },
-    {
-      id: 11,
-      title: 'UI/UX Design Intern',
-      department: 'Design',
-      location: 'Remote',
-      type: 'Internship',
-      experience: '0 years',
-      isFresher: true,
-      description: 'Learn UI/UX design by working on real projects with our design team.',
-      requirements: [
-        'Basic knowledge of design tools (Figma, Adobe XD)',
-        'Understanding of design principles',
-        'Portfolio showcasing design work or projects',
-        'Creativity and eye for detail',
-        'Willingness to learn and take feedback'
-      ]
-    }
-  ];
-
-  const benefits = [
-    {
-      icon: '💰',
-      title: 'Competitive Salary',
-      description: 'Industry-leading compensation packages'
-    },
-    {
-      icon: '🏠',
-      title: 'Remote Work',
-      description: 'Work from anywhere with flexible hours'
-    },
-    {
-      icon: '📚',
-      title: 'Learning Budget',
-      description: 'Annual budget for courses and conferences'
-    },
-    {
-      icon: '🏥',
-      title: 'Health Insurance',
-      description: 'Comprehensive health coverage for you and family'
-    },
-    {
-      icon: '🌴',
-      title: 'Paid Time Off',
-      description: 'Generous vacation and sick leave policy'
-    },
-    {
-      icon: '🎯',
-      title: 'Career Growth',
-      description: 'Clear career progression paths'
-    },
-    {
-      icon: '💻',
-      title: 'Latest Tech',
-      description: 'Work with cutting-edge technologies'
-    },
-    {
-      icon: '🤝',
-      title: 'Great Team',
-      description: 'Collaborate with talented professionals'
-    }
-  ];
 
   return (
     <>
       <SEO
-        title="Careers | Inalgo"
-        description="Join the Inalgo team! We're hiring for Full Stack Developers, React Native Developers, UI/UX Designers, DevOps Engineers, Data Scientists, and more. Competitive salary, remote work options, and career growth opportunities."
-        canonicalUrl="https://inalgo.tech/careers"
+        title="Careers | Join Inalgo Technologies — Engineering, Design & AI Roles"
+        description="Explore open positions at Inalgo Technologies Private Limited. We're hiring Full Stack Developers, React Native Developers, UI/UX Designers, AI Engineers, and Freshers."
+        canonicalUrl="https://inalgotech.vercel.app/careers"
         openGraph={{
-          url: "https://inalgo.tech/careers",
-          title: "Careers | Inalgo",
-          description: "Join the Inalgo team! We're hiring for Full Stack Developers, React Native Developers, UI/UX Designers, DevOps Engineers, Data Scientists, and more. Competitive salary, remote work options, and career growth opportunities.",
-          image: "https://inalgo.tech/logo.png"
+          url: "https://inalgotech.vercel.app/careers",
+          title: "Careers | Inalgo Technologies",
+          description:
+            "Build modern software, websites, CRM platforms, and AI systems with Inalgo Technologies. Freshers and experienced builders welcome.",
+          image: "https://inalgotech.vercel.app/logo.png",
         }}
         twitter={{
-          url: "https://inalgo.tech/careers",
-          title: "Careers | Inalgo",
-          description: "Join the Inalgo team! We're hiring for Full Stack Developers, React Native Developers, UI/UX Designers, DevOps Engineers, Data Scientists, and more. Competitive salary, remote work options, and career growth opportunities.",
-          image: "https://inalgo.tech/logo.png"
+          url: "https://inalgotech.vercel.app/careers",
+          title: "Careers | Inalgo Technologies",
+          description:
+            "Build modern software, websites, CRM platforms, and AI systems with Inalgo Technologies.",
+          image: "https://inalgotech.vercel.app/logo.png",
         }}
       />
-      <div className="careers">
-      <section className="careers-hero">
-        <div className="container">
-          <h1>Join Our Team</h1>
-          <p className="lead">Build the future of technology with talented people who share your passion</p>
-        </div>
-      </section>
 
-      <section className="why-join-section">
-        <div className="container">
-          <h2>Why Work With Us?</h2>
-          <p className="section-subtitle">We believe in creating an environment where innovation thrives</p>
-          
-          <div className="benefits-grid">
-            {benefits.map((benefit, index) => (
-              <div key={index} className="benefit-card">
-                <div className="benefit-icon">{benefit.icon}</div>
-                <h3>{benefit.title}</h3>
-                <p>{benefit.description}</p>
-              </div>
-            ))}
+      <main className="careers-page">
+        {/* ====================================================================
+            HERO SECTION
+            ==================================================================== */}
+        <section className="careers-hero">
+          <div className="hero-radial-orange" aria-hidden="true" />
+          <div className="hero-radial-purple" aria-hidden="true" />
+          <div className="hero-grid" aria-hidden="true" />
+          <div className="careers-watermark" aria-hidden="true">
+            CAREERS
           </div>
-        </div>
-      </section>
 
-      <section className="positions-section">
-        <div className="container">
-          <h2>Open Positions</h2>
-          <p className="section-subtitle">Find your next opportunity with us - <span className="highlight-text">Currently hiring freshers!</span></p>
-          
-          <div className="positions-list">
-            {openPositions.map(position => (
-              <div key={position.id} className="position-card">
-                <div className="position-header">
-                  <div>
-                    <div className="title-with-badge">
-                      <h3>{position.title}</h3>
-                      {position.isFresher && (
-                        <span className="fresher-badge">✨ Freshers Welcome</span>
-                      )}
+          <div className="container careers-hero-content">
+            <span className="careers-pill">
+              <span className="careers-dot" aria-hidden="true" />
+              <span>WE&apos;RE HIRING · FRESHERS &amp; EXPERIENCED</span>
+            </span>
+
+            <h1>
+              Build the Future of{" "}
+              <span className="text-orange">Digital Engineering.</span>
+            </h1>
+
+            <p className="lead">
+              Join a fast-moving team of developers, designers, and AI builders
+              creating production-ready websites, custom software, and
+              intelligent automation for growing businesses.
+            </p>
+
+            <div className="careers-hero-actions">
+              <a href="#open-positions" className="btn-orange-primary">
+                <span>View Open Positions ({OPEN_POSITIONS.length})</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <Link to="/about" className="btn-glass-secondary">
+                <span>Learn About Our Culture</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ====================================================================
+            WHY WORK WITH US (BENEFITS)
+            ==================================================================== */}
+        <section className="why-join-section">
+          <div className="container">
+            <div className="section-header-center">
+              <span className="section-eyebrow">LIFE AT INALGO</span>
+              <h2>
+                Why builders choose{" "}
+                <span className="text-purple-gradient">Inalgo Technologies.</span>
+              </h2>
+              <p className="section-subtitle">
+                We foster an environment focused on real ownership, clean
+                engineering, and continuous growth.
+              </p>
+            </div>
+
+            <div className="benefits-grid">
+              {BENEFITS.map((benefit) => (
+                <article key={benefit.code} className="benefit-card">
+                  <span className="benefit-code">{benefit.code}</span>
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ====================================================================
+            OPEN POSITIONS DIRECTORY
+            ==================================================================== */}
+        <section id="open-positions" className="positions-section">
+          <div className="container">
+            <div className="section-header-center">
+              <span className="section-eyebrow">OPEN ROLES</span>
+              <h2>
+                Find your next{" "}
+                <span className="text-orange">career opportunity.</span>
+              </h2>
+              <p className="section-subtitle">
+                Explore current openings across engineering, design, AI, and
+                marketing—including dedicated fresher &amp; internship tracks.
+              </p>
+            </div>
+
+            {/* Filter & Search Bar */}
+            <div className="positions-controls">
+              <div className="positions-search">
+                <input
+                  type="search"
+                  placeholder="Search roles, skills, or locations..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label="Search open positions"
+                />
+              </div>
+
+              <label className="fresher-toggle">
+                <input
+                  type="checkbox"
+                  checked={freshersOnly}
+                  onChange={(e) => setFreshersOnly(e.target.checked)}
+                />
+                <span>Freshers &amp; Internships Only</span>
+              </label>
+            </div>
+
+            <div
+              className="dept-tabs"
+              role="tablist"
+              aria-label="Filter positions by department"
+            >
+              {DEPARTMENTS.map((dept) => {
+                const isActive = selectedDept === dept;
+                return (
+                  <button
+                    key={dept}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`dept-tab ${isActive ? "active" : ""}`}
+                    onClick={() => setSelectedDept(dept)}
+                  >
+                    {dept}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Positions List */}
+            {filteredPositions.length > 0 ? (
+              <div className="positions-list">
+                {filteredPositions.map((position) => (
+                  <article key={position.id} className="position-card">
+                    <div className="position-header">
+                      <div className="title-with-badge">
+                        <h3>{position.title}</h3>
+                        {position.isFresher && (
+                          <span className="fresher-badge">
+                            Freshers Welcome
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="position-meta">
+                        <span className="meta-pill">{position.department}</span>
+                        <span className="meta-pill">{position.location}</span>
+                        <span className="meta-pill">{position.type}</span>
+                        <span className="meta-pill">
+                          Exp: {position.experience}
+                        </span>
+                      </div>
                     </div>
-                    <div className="position-meta">
-                      <span className="meta-item">
-                        <span className="meta-icon">🏢</span>
-                        {position.department}
-                      </span>
-                      <span className="meta-item">
-                        <span className="meta-icon">📍</span>
-                        {position.location}
-                      </span>
-                      <span className="meta-item">
-                        <span className="meta-icon">💼</span>
-                        {position.type}
-                      </span>
-                      <span className="meta-item">
-                        <span className="meta-icon">⏱️</span>
-                        {position.experience}
-                      </span>
+
+                    <p className="position-description">
+                      {position.description}
+                    </p>
+
+                    <div className="position-requirements">
+                      <h4>Key Requirements</h4>
+                      <ul>
+                        {position.requirements.map((req, index) => (
+                          <li key={index}>{req}</li>
+                        ))}
+                      </ul>
                     </div>
-                  </div>
-                </div>
-                
-                <p className="position-description">{position.description}</p>
-                
-                <div className="position-requirements">
-                  <h4>Requirements:</h4>
-                  <ul>
-                    {position.requirements.map((req, index) => (
-                      <li key={index}>{req}</li>
-                    ))}
-                  </ul>
-                </div>
-                
-                <button 
-                  onClick={() => openApplyForm(position)}
-                  className="apply-btn-custom"
+
+                    <div className="position-footer">
+                      <button
+                        type="button"
+                        onClick={() => openApplyForm(position)}
+                        className="apply-btn-custom"
+                      >
+                        <span>Apply for this Role</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="positions-empty">
+                <h3>No matching roles found</h3>
+                <p>
+                  Try clearing your search or switching to another department
+                  tab.
+                </p>
+                <button
+                  type="button"
+                  className="btn-orange-primary"
+                  onClick={() => {
+                    setSelectedDept("All");
+                    setFreshersOnly(false);
+                    setSearchQuery("");
+                  }}
                 >
-                  Apply Now
+                  Reset Filters
                 </button>
               </div>
-            ))}
+            )}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="cta-section">
-        <div className="container">
-          <div className="cta-content">
-            <h2>Don't See a Perfect Fit?</h2>
-            <p>We're always looking for talented individuals. Send us your resume and let's talk!</p>
-            <GlassButton href="/contact">
-              Send Your Resume
-            </GlassButton>
-          </div>
-        </div>
-      </section>
+        {/* ====================================================================
+            BOTTOM CTA
+            ==================================================================== */}
+        <CTASection
+          badge="TALENT NETWORK"
+          title="Don't See a"
+          titleHighlight="Perfect Role Yet?"
+          description="We're always excited to meet passionate engineers, designers, and problem-solvers. Send us your resume and portfolio for upcoming openings."
+          buttonText="Send Your Resume"
+          buttonLink="/contact"
+          secondaryText="Explore Our Work"
+          secondaryLink="/portfolio"
+        />
 
-      {/* Application Modal */}
-      {showModal && selectedPosition && (
-        <div className="modal-overlay" onClick={closeApplyForm}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={closeApplyForm}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </svg>
-            </button>
+        {/* ====================================================================
+            APPLICATION MODAL
+            ==================================================================== */}
+        {showModal && selectedPosition && (
+          <div
+            className="modal-overlay"
+            onClick={closeApplyForm}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="apply-modal-title"
+          >
+            <div
+              className="modal-content"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="modal-close"
+                onClick={closeApplyForm}
+                aria-label="Close application modal"
+              >
+                ×
+              </button>
 
-            <h2>Apply for {selectedPosition.title}</h2>
-            <p className="modal-subtitle">{selectedPosition.department} • {selectedPosition.location}</p>
-
-            <form onSubmit={handleSubmit} className="apply-form">
-              <div className="form-group">
-                <label htmlFor="fullName">Full Name *</label>
-                <input
-                  type="text"
-                  id="fullName"
-                  name="fullName"
-                  value={formData.fullName}
-                  onChange={handleInputChange}
-                  required
-                  placeholder="John Doe"
-                />
-              </div>
-
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="email">Email *</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    required
-                    placeholder="john@example.com"
-                  />
+              {submitted ? (
+                <div className="application-success">
+                  <div className="success-check" aria-hidden="true">
+                    ✓
+                  </div>
+                  <h3>Application Received!</h3>
+                  <p>
+                    Thank you, <strong>{formData.fullName}</strong>. Your
+                    application for <strong>{selectedPosition.title}</strong>{" "}
+                    has been recorded. Our hiring team will review your profile
+                    and reach out via email or phone.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={closeApplyForm}
+                    className="btn-orange-primary"
+                  >
+                    Done
+                  </button>
                 </div>
+              ) : (
+                <>
+                  <span className="modal-eyebrow">CAREER APPLICATION</span>
+                  <h2 id="apply-modal-title">
+                    Apply for {selectedPosition.title}
+                  </h2>
+                  <p className="modal-subtitle">
+                    {selectedPosition.department} · {selectedPosition.location} ·{" "}
+                    {selectedPosition.type}
+                  </p>
 
-                <div className="form-group">
-                  <label htmlFor="phone">Phone Number *</label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    required
-                    placeholder="+1 (555) 123-4567"
-                  />
-                </div>
-              </div>
+                  <form onSubmit={handleSubmit} className="apply-form">
+                    <div className="form-group">
+                      <label htmlFor="fullName">Full Name *</label>
+                      <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        value={formData.fullName}
+                        onChange={handleInputChange}
+                        required
+                        placeholder="Enter your full name"
+                      />
+                    </div>
 
-              <div className="form-group">
-                <label htmlFor="experience">Years of Experience *</label>
-                <input
-                  type="text"
-                  id="experience"
-                  name="experience"
-                  value={formData.experience}
-                  onChange={handleInputChange}
-                  required
-                  placeholder="e.g., 3 years"
-                />
-              </div>
+                    <div className="form-row">
+                      <div className="form-group">
+                        <label htmlFor="email">Email Address *</label>
+                        <input
+                          type="email"
+                          id="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          required
+                          placeholder="you@example.com"
+                        />
+                      </div>
 
-              <div className="form-group">
-                <label htmlFor="portfolio">Portfolio / LinkedIn URL</label>
-                <input
-                  type="url"
-                  id="portfolio"
-                  name="portfolio"
-                  value={formData.portfolio}
-                  onChange={handleInputChange}
-                  placeholder="https://linkedin.com/in/yourprofile"
-                />
-              </div>
+                      <div className="form-group">
+                        <label htmlFor="phone">Phone / WhatsApp *</label>
+                        <input
+                          type="tel"
+                          id="phone"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleInputChange}
+                          required
+                          placeholder="+91 98765 43210"
+                        />
+                      </div>
+                    </div>
 
-              <div className="form-group">
-                <label htmlFor="resume">Resume / CV *</label>
-                <input
-                  type="file"
-                  id="resume"
-                  name="resume"
-                  onChange={handleFileChange}
-                  required
-                  accept=".pdf,.doc,.docx"
-                  className="file-input"
-                />
-                <small>Accepted formats: PDF, DOC, DOCX (Max 5MB)</small>
-              </div>
+                    <div className="form-row">
+                      <div className="form-group">
+                        <label htmlFor="experience">Total Experience *</label>
+                        <input
+                          type="text"
+                          id="experience"
+                          name="experience"
+                          value={formData.experience}
+                          onChange={handleInputChange}
+                          required
+                          placeholder="e.g., Fresher / 1.5 years"
+                        />
+                      </div>
 
-              <div className="form-group">
-                <label htmlFor="coverLetter">Cover Letter</label>
-                <textarea
-                  id="coverLetter"
-                  name="coverLetter"
-                  value={formData.coverLetter}
-                  onChange={handleInputChange}
-                  rows="5"
-                  placeholder="Tell us why you're interested in this position..."
-                ></textarea>
-              </div>
+                      <div className="form-group">
+                        <label htmlFor="portfolio">
+                          GitHub / Portfolio / LinkedIn URL
+                        </label>
+                        <input
+                          type="url"
+                          id="portfolio"
+                          name="portfolio"
+                          value={formData.portfolio}
+                          onChange={handleInputChange}
+                          placeholder="https://github.com/username"
+                        />
+                      </div>
+                    </div>
 
-              <div className="form-actions">
-                <button type="button" onClick={closeApplyForm} className="btn-secondary">
-                  Cancel
-                </button>
-                <button type="submit" className="btn-primary">
-                  Submit Application
-                </button>
-              </div>
-            </form>
+                    <div className="form-group">
+                      <label htmlFor="resume">Resume / CV *</label>
+                      <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                        onChange={handleFileChange}
+                        required
+                        accept=".pdf,.doc,.docx"
+                        className="file-input"
+                      />
+                      <small>Accepted formats: PDF, DOC, DOCX (Max 5MB)</small>
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="coverLetter">
+                        Why would you like to join Inalgo?
+                      </label>
+                      <textarea
+                        id="coverLetter"
+                        name="coverLetter"
+                        value={formData.coverLetter}
+                        onChange={handleInputChange}
+                        rows="4"
+                        placeholder="Share your projects, skills, or availability..."
+                      />
+                    </div>
+
+                    <div className="form-actions">
+                      <button
+                        type="button"
+                        onClick={closeApplyForm}
+                        className="btn-glass-secondary"
+                      >
+                        Cancel
+                      </button>
+                      <button type="submit" className="btn-orange-primary">
+                        Submit Application
+                      </button>
+                    </div>
+                  </form>
+                </>
+              )}
+            </div>
           </div>
-        </div>
-      )}
-    </div>
+        )}
+      </main>
     </>
-    );
+  );
 }
 
 export default Careers;

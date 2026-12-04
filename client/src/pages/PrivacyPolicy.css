@@ -497,12 +497,12 @@
 
   padding: 1.4rem 1.5rem;
 
-  background:
+  /* background:
     linear-gradient(
       135deg,
       #f8fafc,
       #ffffff
-    );
+    ); */
 
   border: 1px solid var(--privacy-border);
 

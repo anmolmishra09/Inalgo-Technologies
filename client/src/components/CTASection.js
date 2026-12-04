@@ -1,25 +1,29 @@
-import React from 'react';
-import './CTASection.css';
-import GlassBorderButton from './GlassBorderButton';
+import React from "react";
+import { Link } from "react-router-dom";
+import "./CTASection.css";
 
 function CTASection({
-  badge = 'Development & Innovation',
-  title = 'Join 1,000+ Businesses',
-  titleGradient = 'Building the Future with Inalgo',
-  description = 'Transform your ideas into reality with our expert team of AI architects, full-stack engineers, and product designers.',
-  buttonText = 'Get Started',
-  buttonLink = '/contact',
-  secondaryText = 'Explore Architecture',
-  secondaryLink = '#expertise'
+  badge = "Development & Innovation",
+  title = "Ready to Scale with",
+  titleHighlight = "Inalgo Technologies",
+  description = "Transform your business idea into a high-performing website, custom software, CRM system, mobile app, or AI workflow—delivered faster with transparent pricing.",
+  buttonText = "Get a Free Consultation",
+  buttonLink = "/get-a-quote",
+  secondaryText = "Explore Our Services",
+  secondaryLink = "/services",
 }) {
+  const isSecondaryAnchor = secondaryLink.startsWith("#");
+
   return (
     <section className="cta-gradient-section" aria-labelledby="cta-heading">
       <div className="cta-gradient-container">
         <div className="cta-gradient-content">
-          {/* Decorative Corner Grid Pattern */}
+          {/* Ambient Radial Glows & Grid */}
+          <div className="cta-radial-orange" aria-hidden="true" />
+          <div className="cta-radial-purple" aria-hidden="true" />
           <div className="cta-grid-pattern" aria-hidden="true" />
 
-          {/* Floating Inalgo Project Emblem / Icon */}
+          {/* Floating Inalgo Brand Emblem */}
           <div className="cta-brand-emblem" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -35,7 +39,7 @@ function CTASection({
             </svg>
           </div>
 
-          {/* Pill Badge with Live Status Dot */}
+          {/* Pill Badge */}
           <div className="cta-badge">
             <span className="cta-badge-dot" aria-hidden="true" />
             <span className="cta-badge-text">{badge}</span>
@@ -43,8 +47,8 @@ function CTASection({
 
           {/* Headline */}
           <h2 id="cta-heading" className="cta-title">
-            {title}{' '}
-            <span className="cta-title-gradient">{titleGradient}</span>
+            {title}{" "}
+            <span className="cta-title-highlight">{titleHighlight}</span>
           </h2>
 
           {/* Description */}
@@ -52,44 +56,36 @@ function CTASection({
 
           {/* Action Buttons Row */}
           <div className="cta-actions-row">
-            <GlassBorderButton variant="purple">
-              <a href={buttonLink} className="cta-glass-link">
-                <span>{buttonText}</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </a>
-            </GlassBorderButton>
+            <Link to={buttonLink} className="cta-primary-btn">
+              <span>{buttonText}</span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </Link>
 
-            {secondaryText && (
-              <a href={secondaryLink} className="cta-secondary-btn">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <polygon points="5 3 19 12 5 21 5 3" />
-                </svg>
-                <span>{secondaryText}</span>
-              </a>
-            )}
+            {secondaryText &&
+              (isSecondaryAnchor ? (
+                <a href={secondaryLink} className="cta-secondary-btn">
+                  <span>{secondaryText}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              ) : (
+                <Link to={secondaryLink} className="cta-secondary-btn">
+                  <span>{secondaryText}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              ))}
           </div>
 
           {/* Trust & Enterprise Highlights Bar */}
@@ -101,7 +97,7 @@ function CTASection({
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.4"
+                strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -112,7 +108,9 @@ function CTASection({
               <span>Enterprise-Grade Security</span>
             </div>
 
-            <span className="cta-trust-divider" aria-hidden="true">•</span>
+            <span className="cta-trust-divider" aria-hidden="true">
+              •
+            </span>
 
             <div className="cta-trust-item">
               <svg
@@ -121,17 +119,19 @@ function CTASection({
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.4"
+                strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
               >
                 <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
               </svg>
-              <span>Rapid Production Deployment</span>
+              <span>Faster Milestone Delivery</span>
             </div>
 
-            <span className="cta-trust-divider" aria-hidden="true">•</span>
+            <span className="cta-trust-divider" aria-hidden="true">
+              •
+            </span>
 
             <div className="cta-trust-item">
               <svg
@@ -140,7 +140,7 @@ function CTASection({
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.4"
+                strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -148,7 +148,7 @@ function CTASection({
                 <circle cx="12" cy="12" r="10" />
                 <path d="M12 6v6l4 2" />
               </svg>
-              <span>24/7 Dedicated Support</span>
+              <span>Dedicated Support</span>
             </div>
           </div>
         </div>

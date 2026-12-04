@@ -77,16 +77,9 @@
   font-weight: 800;
   letter-spacing: -1.2px;
   line-height: 1;
-  color: #1738B8;
-  background: linear-gradient(
-    120deg,
-    #1738B8 0%,
-    #2563EB 50%,
-    #06B6D4 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #FFFFFF;
+  background: none;
+  -webkit-text-fill-color: #FFFFFF;
   transition: letter-spacing 0.3s ease;
 }
 

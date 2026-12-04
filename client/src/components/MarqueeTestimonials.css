@@ -1,162 +1,173 @@
 /* ==========================================================================
-   MARQUEE TESTIMONIALS SECTION (Redesign)
+   MARQUEE TESTIMONIALS SECTION — DARK GLASSMORPHISM THEME
+   Aligned with Header.css, Home.css, Portfolio.css & Footer.css
    ========================================================================== */
 
 .marquee-testimonials-section {
-  padding: 100px 0;
-  background: #ffffff;
-  color: #0f172a;
+  --surface-card: rgba(17, 19, 24, 0.78);
+  --surface-card-hover: rgba(24, 27, 35, 0.95);
+  --text-primary: #f5f3f0;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --accent-orange: #ff7829;
+  --accent-purple: #a88bef;
+  --border-thin: rgba(245, 243, 240, 0.08);
+  --border-hover: rgba(168, 139, 239, 0.38);
+
+  padding: 1.5rem 0 2rem;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body, "Inter", sans-serif);
   overflow: hidden;
   position: relative;
 }
-A
 
-/* Header Section */
-.marquee-header {
-  text-align: center;
-  margin-bottom: 60px;
-  position: relative;
-  z-index: 3;
-  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.marquee-title {
-  font-size: clamp(2.25rem, 4vw, 3.25rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 16px;
-  background: linear-gradient(135deg, #0f172a 30%, #6d28d9 70%, #7c3aed 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.marquee-description {
-  color: #334155;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  max-width: 620px;
+.marquee-container {
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-/* ================= GRID & CONTAINER ================= */
+/* ==========================================================================
+   GRID & VERTICAL SCROLL COLUMNS
+   ========================================================================== */
 
 .marquee-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  height: 650px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  height: 620px;
   overflow: hidden;
   position: relative;
-  /* Seamless Top/Bottom Fade Mask using modern CSS */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
 }
 
 .marquee-column {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
+  will-change: transform;
 }
 
-/* Pause Marquee Animation on Hover for Usability */
 .marquee-column:hover {
   animation-play-state: paused !important;
 }
 
-/* ================= TESTIMONIAL CARD ================= */
+/* ==========================================================================
+   GLASSMORPHISM TESTIMONIAL CARD
+   ========================================================================== */
 
-.testimonial-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+.mt-testimonial-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-thin);
   border-radius: 20px;
-  padding: 28px;
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
+  padding: 26px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.35s ease;
   position: relative;
 }
 
-/* Interactive Card Elevation & Glow */
-.testimonial-card:hover {
-  transform: translateY(-6px) scale(1.02);
-  border-color: #7c3aed;
-  box-shadow: 0 20px 40px -10px rgba(124, 58, 237, 0.18);
-  z-index: 10;
+.mt-testimonial-card:hover {
+  transform: translateY(-4px);
+  background: var(--surface-card-hover);
+  border-color: var(--border-hover);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
 }
 
-/* Stars Rating Accent */
-.testimonial-stars {
-  color: #f59e0b;
-  font-size: 0.9rem;
+.mt-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.mt-stars {
+  color: var(--accent-orange);
+  font-size: 0.85rem;
   letter-spacing: 2px;
-  margin-bottom: 12px;
 }
 
-/* Quote Text */
-.testimonial-text {
-  font-size: 0.98rem;
-  color: #1e293b;
-  line-height: 1.65;
-  font-style: italic;
-  font-weight: 400;
+.mt-testimonial-text {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #d1d5db;
+  line-height: 1.68;
 }
 
-/* Author Section */
-.testimonial-author {
+/* Author Row */
+.mt-testimonial-author {
   display: flex;
   align-items: center;
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px dashed #e2e8f0;
+  border-top: 1px solid var(--border-thin);
 }
 
-.author-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #7c3aed;
-  transition: transform 0.3s ease;
+.mt-author-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading, "Space Grotesk", sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+  background: rgba(255, 120, 41, 0.12);
+  border: 1px solid rgba(255, 120, 41, 0.3);
 }
 
-.testimonial-card:hover .author-avatar {
-  transform: scale(1.1);
-}
-
-.author-details {
+.mt-author-details {
   margin-left: 12px;
 }
 
-.author-name {
+.mt-author-name {
+  margin: 0;
+  font-family: var(--font-heading, "Space Grotesk", sans-serif);
   font-size: 0.95rem;
-  font-weight: 700;
-  color: #0f172a;
-  transition: color 0.3s ease;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
-.testimonial-card:hover .author-name {
-  color: #6d28d9;
+.mt-author-company {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
 }
 
-.author-company {
-  font-size: 0.825rem;
-  color: #64748b;
-  font-weight: 500;
-}
-
-/* ================= MARQUEE ANIMATIONS ================= */
+/* ==========================================================================
+   MARQUEE KEYFRAMES
+   ========================================================================== */
 
 .animate-scroll-up-1 {
-  animation: scrollUp 22s linear infinite;
+  animation: scrollUp 24s linear infinite;
 }
 
 .animate-scroll-up-2 {
-  animation: scrollUp 28s linear infinite;
+  animation: scrollUp 30s linear infinite;
 }
 
 .animate-scroll-up-3 {
-  animation: scrollUp 20s linear infinite;
+  animation: scrollUp 22s linear infinite;
 }
 
 @keyframes scrollUp {
@@ -168,45 +179,46 @@ A
   }
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ================= RESPONSIVE ================= */
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
 
 @media (max-width: 968px) {
   .marquee-grid {
-    grid-template-columns: repeat(2, 1fr);
-    height: 550px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: 540px;
   }
 
   .animate-scroll-up-3 {
-    display: none; /* Hide 3rd column on tablet */
+    display: none;
   }
 }
 
 @media (max-width: 640px) {
-  .marquee-testimonials-section {
-    padding: 60px 16px;
-  }
-
   .marquee-grid {
     grid-template-columns: 1fr;
-    height: 500px;
+    height: 480px;
   }
 
   .animate-scroll-up-2 {
-    display: none; /* Hide 2nd column on mobile */
+    display: none;
   }
 
-  .testimonial-card {
+  .mt-testimonial-card {
     padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-grid {
+    height: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .animate-scroll-up-1,
+  .animate-scroll-up-2,
+  .animate-scroll-up-3 {
+    animation: none;
   }
 }

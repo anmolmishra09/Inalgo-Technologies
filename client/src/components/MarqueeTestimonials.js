@@ -1,127 +1,171 @@
-import React from 'react';
-import './MarqueeTestimonials.css';
+import React from "react";
+import "./MarqueeTestimonials.css";
+
+const TESTIMONIALS = [
+  {
+    id: 1,
+    description:
+      "Inalgo Technologies built our electric vehicle showcase and inquiry platform with fast load speeds and clean UI. Customer inquiries increased right after launch.",
+    initials: "AG",
+    name: "Operations Lead",
+    role: "AI GREEN EV Technology",
+    rating: 5,
+  },
+  {
+    id: 2,
+    description:
+      "We shipped our web platform weeks earlier than planned. Inalgo handled architecture, responsive design, and deployment with clear communication throughout.",
+    initials: "AT",
+    name: "Arjun Tiwari",
+    role: "Founder, Commerce Brand",
+    rating: 5,
+  },
+  {
+    id: 3,
+    description:
+      "Inalgo strikes the right balance between custom engineering and affordable pricing. Our custom lead CRM automated follow-ups across WhatsApp and web.",
+    initials: "RK",
+    name: "Rohit Kapoor",
+    role: "Director, Logistics Solutions",
+    rating: 5,
+  },
+  {
+    id: 4,
+    description:
+      "The UI/UX and component structure make scaling our product effortless. Everything looks sharp on both mobile and desktop right out of the box.",
+    initials: "SM",
+    name: "Sneha Mishra",
+    role: "Product Manager, SaaS Startup",
+    rating: 5,
+  },
+  {
+    id: 5,
+    description:
+      "Their team turned our rough concept into a working AI customer support assistant connected to our internal knowledge base in record time.",
+    initials: "VP",
+    name: "Vikram Pandey",
+    role: "Co-Founder, FinTech Services",
+    rating: 5,
+  },
+  {
+    id: 6,
+    description:
+      "From technical SEO to performance tuning, Inalgo noticeably improved our organic traffic and conversion rate within the first quarter.",
+    initials: "NK",
+    name: "Neha Kulkarni",
+    role: "Marketing Head, D2C Storefront",
+    rating: 5,
+  },
+  {
+    id: 7,
+    description:
+      "Reliable post-launch support and clean code ownership gave our internal team full confidence to keep expanding features.",
+    initials: "DS",
+    name: "Deepak Sharma",
+    role: "CTO, EdTech Platform",
+    rating: 5,
+  },
+  {
+    id: 8,
+    description:
+      "Working with Inalgo transformed how we manage orders and inventory. The custom dashboard replaced three separate manual spreadsheets.",
+    initials: "PR",
+    name: "Priya Rao",
+    role: "Operations Head, Retail Group",
+    rating: 5,
+  },
+  {
+    id: 9,
+    description:
+      "Transparent milestone pricing, fast turnaround, and strong attention to visual detail. Inalgo understands what growing businesses need.",
+    initials: "MS",
+    name: "Manish Singh",
+    role: "Managing Partner, Real Estate",
+    rating: 5,
+  },
+];
+
+const COLUMNS = [
+  { start: 0, end: 3, className: "marquee-column animate-scroll-up-1" },
+  {
+    start: 3,
+    end: 6,
+    className: "marquee-column marquee-column-2 animate-scroll-up-2",
+  },
+  {
+    start: 6,
+    end: 9,
+    className: "marquee-column marquee-column-3 animate-scroll-up-3",
+  },
+];
 
 function MarqueeTestimonials() {
-  const testimonials = [
-    { 
-      id: 1, 
-      description: "Inalgo helped us reduce build time drastically. The components feel production ready and consistent across the product.", 
-      image: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?q=80&w=200", 
-      name: "Alex Turner", 
-      company: "Vercel" 
-    },
-    { 
-      id: 2, 
-      description: "We shipped our MVP weeks earlier than planned. Inalgo removed a huge amount of repetitive UI work.", 
-      image: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200", 
-      name: "Harry Peter", 
-      company: "Amazon" 
-    },
-    { 
-      id: 3, 
-      description: "Inalgo strikes the right balance between flexibility and consistency. It feels like a system built by real product teams.", 
-      image: "https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=200&auto=format&fit=crop&q=60", 
-      name: "Jason Kim", 
-      company: "Flipkart" 
-    },
-    { 
-      id: 4, 
-      description: "The component structure and tokens system make scaling design incredibly easy. Highly recommended.", 
-      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&h=100&auto=format&fit=crop", 
-      name: "Sofia Martinez", 
-      company: "Linear" 
-    },
-    { 
-      id: 5, 
-      description: "Inalgo allows me to focus on building features instead of fighting CSS. Everything looks premium right out of the box.", 
-      image: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=200&auto=format&fit=crop&q=60", 
-      name: "Alex Johnson", 
-      company: "Microsoft" 
-    },
-    { 
-      id: 6, 
-      description: "If you're building with modern tech, Inalgo is a must have. It dramatically speeds up development while keeping the UI clean.", 
-      image: "https://images.unsplash.com/photo-1701615004837-40d8573b6652?q=80&w=200", 
-      name: "Emily Karter", 
-      company: "Stripe" 
-    },
-    { 
-      id: 7, 
-      description: "Inalgo strikes the right balance between flexibility and consistency. It feels like a system built by real product teams.", 
-      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200", 
-      name: "Christopher Levin", 
-      company: "Deloitte" 
-    },
-    { 
-      id: 8, 
-      description: "Working with Inalgo has transformed our development process. The team is responsive and delivers exceptional results.", 
-      image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200", 
-      name: "Rachel Green", 
-      company: "Netflix" 
-    },
-    { 
-      id: 9, 
-      description: "Outstanding quality and attention to detail. Inalgo understands what modern businesses need.", 
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200", 
-      name: "Michael Scott", 
-      company: "Google" 
-    }
-  ];
-
-  const columns = [
-    { start: 0, end: 3, className: "marquee-column animate-scroll-up-1" },
-    { start: 3, end: 6, className: "marquee-column marquee-column-2 animate-scroll-up-2" },
-    { start: 6, end: 9, className: "marquee-column marquee-column-3 animate-scroll-up-3" }
-  ];
-
   const renderCard = (testimonial, index) => (
-    <div key={`${testimonial.id}-${index}`} className="testimonial-card">
-      <div className="quote-icon">
-        <svg width="21" height="15" viewBox="0 0 21 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g stroke="#a78bfa" strokeOpacity=".8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M7 13.056c.464 0 .91-.131 1.237-.364.329-.234.513-.55.513-.88v-3.73c0-.33-.184-.647-.513-.88C7.91 6.97 7.464 6.838 7 6.838c-.232 0-.455-.066-.619-.182-.164-.117-.256-.275-.256-.44v-.622c0-.33.184-.646.513-.879.328-.233.773-.364 1.237-.364.232 0 .455-.066.619-.182.164-.117.256-.275.256-.44V2.485c0-.165-.092-.323-.256-.44a1.1 1.1 0 0 0-.619-.181c-1.392 0-2.728.393-3.712 1.092-.985.7-1.538 1.649-1.538 2.638v6.218c0 .33.184.646.513.88.328.233.773.364 1.237.364zm9.83 0c.465 0 .91-.131 1.238-.364.328-.234.513-.55.513-.88v-3.73c0-.33-.184-.647-.513-.88-.328-.233-.773-.364-1.237-.364-.232 0-.455-.066-.619-.182-.164-.117-.256-.275-.256-.44v-.622c0-.33.184-.646.512-.879.329-.233.774-.364 1.238-.364.232 0 .454-.066.619-.182.164-.117.256-.275.256-.44V2.485c0-.165-.092-.323-.256-.44a1.1 1.1 0 0 0-.62-.181c-1.391 0-2.727.393-3.711 1.092-.985.7-1.538 1.649-1.538 2.638v6.218c0 .33.184.646.512.88.329.233.774.364 1.238.364z"/>
-          </g>
-        </svg>
-      </div>
-      <p className="testimonial-text">
-        {testimonial.description}
-      </p>
-      <div className="testimonial-author">
-        <img src={testimonial.image} alt={testimonial.name} className="author-avatar" />
-        <div className="author-details">
-          <p className="author-name">{testimonial.name}</p>
-          <p className="author-company">{testimonial.company}</p>
+    <article
+      key={`${testimonial.id}-${index}`}
+      className="mt-testimonial-card"
+    >
+      <div className="mt-card-top">
+        <div className="mt-quote-icon" aria-hidden="true">
+          <svg
+            width="20"
+            height="15"
+            viewBox="0 0 21 15"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M7 13.056c.464 0 .91-.131 1.237-.364.329-.234.513-.55.513-.88v-3.73c0-.33-.184-.647-.513-.88C7.91 6.97 7.464 6.838 7 6.838c-.232 0-.455-.066-.619-.182-.164-.117-.256-.275-.256-.44v-.622c0-.33.184-.646.513-.879.328-.233.773-.364 1.237-.364.232 0 .455-.066.619-.182.164-.117.256-.275.256-.44V2.485c0-.165-.092-.323-.256-.44a1.1 1.1 0 0 0-.619-.181c-1.392 0-2.728.393-3.712 1.092-.985.7-1.538 1.649-1.538 2.638v6.218c0 .33.184.646.513.88.328.233.773.364 1.237.364zm9.83 0c.465 0 .91-.131 1.238-.364.328-.234.513-.55.513-.88v-3.73c0-.33-.184-.647-.513-.88-.328-.233-.773-.364-1.237-.364-.232 0-.455-.066-.619-.182-.164-.117-.256-.275-.256-.44v-.622c0-.33.184-.646.512-.879.329-.233.774-.364 1.238-.364.232 0 .454-.066.619-.182.164-.117.256-.275.256-.44V2.485c0-.165-.092-.323-.256-.44a1.1 1.1 0 0 0-.62-.181c-1.391 0-2.727.393-3.711 1.092-.985.7-1.538 1.649-1.538 2.638v6.218c0 .33.184.646.512.88.329.233.774.364 1.238.364z"
+              stroke="#ff7829"
+              strokeOpacity="0.9"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+
+        <div
+          className="mt-stars"
+          aria-label={`${testimonial.rating} out of 5 stars`}
+        >
+          {"★".repeat(testimonial.rating)}
         </div>
       </div>
-    </div>
+
+      <p className="mt-testimonial-text">“{testimonial.description}”</p>
+
+      <div className="mt-testimonial-author">
+        <div className="mt-author-avatar" aria-hidden="true">
+          {testimonial.initials}
+        </div>
+        <div className="mt-author-details">
+          <p className="mt-author-name">{testimonial.name}</p>
+          <p className="mt-author-company">{testimonial.role}</p>
+        </div>
+      </div>
+    </article>
   );
 
   return (
-    <section className="marquee-testimonials-section">
+    <div className="marquee-testimonials-section">
       <div className="marquee-container">
-        <div className="marquee-header">
-          <h1 className="marquee-title">People love us</h1>
-          <p className="marquee-description">
-            Real stories from designers, developers, and product teams using Inalgo to ship faster and with confidence.
-          </p>
-        </div>
-
         <div className="marquee-wrapper">
-          <div className="marquee-fade-top"></div>
-          <div className="marquee-fade-bottom"></div>
-
           <div className="marquee-grid">
-            {columns.map((col, colIndex) => (
-              <div key={colIndex} className={col.className}>
-                {[...testimonials.slice(col.start, col.end), ...testimonials.slice(col.start, col.end)].map((testimonial, index) =>
-                  renderCard(testimonial, index)
-                )}
-              </div>
-            ))}
+            {COLUMNS.map((col, colIndex) => {
+              const slice = TESTIMONIALS.slice(col.start, col.end);
+              return (
+                <div key={colIndex} className={col.className}>
+                  {[...slice, ...slice].map((testimonial, index) =>
+                    renderCard(testimonial, index)
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 
