@@ -1,224 +1,393 @@
-import React from 'react';
-import './PrivacyPolicy.css';
-// SEO Component
-import SEO from '../components/SEO';
+import React from "react";
+import { Link } from "react-router-dom";
+import SEO from "../components/SEO";
+import "./PrivacyPolicy.css";
+
+const POLICY_SECTIONS = [
+  { id: "introduction", label: "1. Introduction" },
+  { id: "information-collected", label: "2. Information We Collect" },
+  { id: "how-we-use", label: "3. How We Use Information" },
+  { id: "sharing", label: "4. Sharing Information" },
+  { id: "cookies", label: "5. Cookies & Tracking" },
+  { id: "security", label: "6. Data Security" },
+  { id: "retention", label: "7. Data Retention" },
+  { id: "rights", label: "8. Your Privacy Rights" },
+  { id: "third-party", label: "9. Third-Party Services" },
+  { id: "children", label: "10. Children's Privacy" },
+  { id: "transfers", label: "11. International Transfers" },
+  { id: "updates", label: "12. Policy Updates" },
+  { id: "contact", label: "13. Contact Us" },
+];
 
 function PrivacyPolicy() {
   return (
     <>
       <SEO
-        title="Privacy Policy | Inalgo"
-        description="Inalgo's Privacy Policy outlines how we collect, use, disclose, and safeguard your personal information when you visit our website or use our services. Learn about your privacy rights and our data protection practices."
-        canonicalUrl="https://inalgo.tech/privacy-policy"
+        title="Privacy Policy | Inalgo Technologies"
+        description="Inalgo Technologies' Privacy Policy outlines how we collect, use, disclose, and safeguard your personal information when you visit our website or use our digital services."
+        canonicalUrl="https://inalgotech.vercel.app/privacy-policy"
         openGraph={{
-          url: "https://inalgo.tech/privacy-policy",
-          title: "Privacy Policy | Inalgo",
-          description: "Inalgo's Privacy Policy outlines how we collect, use, disclose, and safeguard your personal information when you visit our website or use our services. Learn about your privacy rights and our data protection practices.",
-          image: "https://inalgo.tech/logo.png"
+          url: "https://inalgotech.vercel.app/privacy-policy",
+          title: "Privacy Policy | Inalgo Technologies",
+          description:
+            "Learn how Inalgo Technologies collects, uses, and protects your personal information and project data.",
+          image: "https://inalgotech.vercel.app/logo.png",
         }}
         twitter={{
-          url: "https://inalgo.tech/privacy-policy",
-          title: "Privacy Policy | Inalgo",
-          description: "Inalgo's Privacy Policy outlines how we collect, use, disclose, and safeguard your personal information when you visit our website or use our services. Learn about your privacy rights and our data protection practices.",
-          image: "https://inalgo.tech/logo.png"
+          url: "https://inalgotech.vercel.app/privacy-policy",
+          title: "Privacy Policy | Inalgo Technologies",
+          description:
+            "Learn how Inalgo Technologies collects, uses, and protects your personal information and project data.",
+          image: "https://inalgotech.vercel.app/logo.png",
         }}
       />
-      <div className="privacy-policy">
-      <section className="privacy-hero">
-        <div className="container">
-          <h1>Privacy Policy</h1>
-          <p className="lead">Last updated: March 3, 2026</p>
-        </div>
-      </section>
 
-      <section className="privacy-content">
-        <div className="container">
-          <div className="privacy-container">
-            
-            <div className="privacy-section">
-              <h2>1. Introduction</h2>
-              <p>
-                Welcome to Inalgo ("we," "our," or "us"). We are committed to protecting your personal information 
-                and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard 
-                your information when you visit our website or use our services.
-              </p>
-              <p>
-                Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, 
-                please do not access the site or use our services.
-              </p>
-            </div>
+      <main className="privacy-policy">
+        {/* ====================================================================
+            HERO SECTION
+            ==================================================================== */}
+        <section className="privacy-hero">
+          <div className="hero-radial-orange" aria-hidden="true" />
+          <div className="hero-radial-purple" aria-hidden="true" />
+          <div className="hero-grid" aria-hidden="true" />
+          <div className="privacy-watermark" aria-hidden="true">
+            PRIVACY
+          </div>
 
-            <div className="privacy-section">
-              <h2>2. Information We Collect</h2>
-              <h3>2.1 Personal Information</h3>
-              <p>We collect personal information that you voluntarily provide to us when you:</p>
-              <ul>
-                <li>Register on our website</li>
-                <li>Express an interest in obtaining information about us or our services</li>
-                <li>Participate in activities on the website</li>
-                <li>Contact us via email, contact forms, or other means</li>
-              </ul>
-              <p>The personal information we collect may include:</p>
-              <ul>
-                <li>Name and contact information (email address, phone number)</li>
-                <li>Professional information (company name, job title)</li>
-                <li>Project requirements and specifications</li>
-                <li>Payment information (processed securely through third-party providers)</li>
-              </ul>
+          <div className="privacy-container-inner">
+            <span className="privacy-pill">
+              <span className="privacy-dot" aria-hidden="true" />
+              <span>LEGAL &amp; DATA PROTECTION</span>
+            </span>
 
-              <h3>2.2 Automatically Collected Information</h3>
-              <p>We automatically collect certain information when you visit our website, including:</p>
-              <ul>
-                <li>IP address and browser type</li>
-                <li>Device information and operating system</li>
-                <li>Referring URLs and pages viewed</li>
-                <li>Date and time of visits</li>
-                <li>Cookies and similar tracking technologies</li>
-              </ul>
-            </div>
+            <h1>
+              Privacy <span className="text-orange">Policy</span>
+            </h1>
 
-            <div className="privacy-section">
-              <h2>3. How We Use Your Information</h2>
-              <p>We use the information we collect or receive to:</p>
-              <ul>
-                <li>Provide, operate, and maintain our services</li>
-                <li>Improve, personalize, and expand our services</li>
-                <li>Understand and analyze how you use our services</li>
-                <li>Develop new products, services, features, and functionality</li>
-                <li>Communicate with you for customer service, updates, and marketing purposes</li>
-                <li>Process your transactions and manage your orders</li>
-                <li>Send you technical notices, updates, security alerts, and support messages</li>
-                <li>Respond to your comments, questions, and provide customer service</li>
-                <li>Protect against fraudulent, unauthorized, or illegal activity</li>
-              </ul>
-            </div>
+            <p className="lead">
+              Last updated: December 2026 · How Inalgo Technologies collects,
+              uses, and safeguards your information.
+            </p>
+          </div>
+        </section>
 
-            <div className="privacy-section">
-              <h2>4. Sharing Your Information</h2>
-              <p>We may share your information in the following situations:</p>
-              <ul>
-                <li><strong>With Service Providers:</strong> We may share your information with third-party service providers who perform services on our behalf</li>
-                <li><strong>For Business Transfers:</strong> We may share or transfer your information in connection with a merger, sale, or acquisition</li>
-                <li><strong>With Your Consent:</strong> We may disclose your information for any other purpose with your consent</li>
-                <li><strong>Legal Requirements:</strong> We may disclose your information where required by law or to protect our rights</li>
-              </ul>
-            </div>
+        {/* ====================================================================
+            CONTENT & QUICK NAVIGATION
+            ==================================================================== */}
+        <section className="privacy-content">
+          <div className="privacy-container-inner">
+            <div className="privacy-layout">
+              {/* Quick Jump Navigation */}
+              <aside className="privacy-toc" aria-label="Policy sections">
+                <span className="toc-eyebrow">ON THIS PAGE</span>
+                <nav className="toc-links">
+                  {POLICY_SECTIONS.map((sec) => (
+                    <a key={sec.id} href={`#${sec.id}`}>
+                      {sec.label}
+                    </a>
+                  ))}
+                </nav>
+              </aside>
 
-            <div className="privacy-section">
-              <h2>5. Cookies and Tracking Technologies</h2>
-              <p>
-                We use cookies and similar tracking technologies to track activity on our website and store certain information. 
-                You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, 
-                if you do not accept cookies, you may not be able to use some portions of our service.
-              </p>
-              <p>Types of cookies we use:</p>
-              <ul>
-                <li><strong>Essential Cookies:</strong> Required for the website to function properly</li>
-                <li><strong>Analytics Cookies:</strong> Help us understand how visitors interact with our website</li>
-                <li><strong>Preference Cookies:</strong> Remember your preferences and settings</li>
-                <li><strong>Marketing Cookies:</strong> Track your browsing habits to show relevant advertisements</li>
-              </ul>
-            </div>
+              {/* Main Policy Document */}
+              <div className="privacy-document">
+                <article id="introduction" className="privacy-section">
+                  <h2>1. Introduction</h2>
+                  <p>
+                    Welcome to <strong>Inalgo Technologies Private Limited</strong>{" "}
+                    (&ldquo;Inalgo,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo;
+                    or &ldquo;us&rdquo;). We are committed to protecting your
+                    personal information and your right to privacy. This Privacy
+                    Policy explains how we collect, use, disclose, and safeguard
+                    your information when you visit{" "}
+                    <strong>inalgotech.vercel.app</strong> or use our software,
+                    websites, CRM platforms, and digital services.
+                  </p>
+                  <p>
+                    Please read this privacy policy carefully. If you do not
+                    agree with the terms of this policy, please discontinue use
+                    of our website and services.
+                  </p>
+                </article>
 
-            <div className="privacy-section">
-              <h2>6. Data Security</h2>
-              <p>
-                We implement appropriate technical and organizational security measures to protect your personal information. 
-                However, please note that no method of transmission over the internet or electronic storage is 100% secure, 
-                and we cannot guarantee absolute security.
-              </p>
-              <p>Our security measures include:</p>
-              <ul>
-                <li>Encryption of data in transit and at rest</li>
-                <li>Regular security audits and assessments</li>
-                <li>Access controls and authentication protocols</li>
-                <li>Regular backup and disaster recovery procedures</li>
-              </ul>
-            </div>
+                <article id="information-collected" className="privacy-section">
+                  <h2>2. Information We Collect</h2>
+                  <h3>2.1 Personal Information You Provide</h3>
+                  <p>
+                    We collect personal information that you voluntarily provide
+                    when you:
+                  </p>
+                  <ul>
+                    <li>Register an account or sign in via Google OAuth</li>
+                    <li>
+                      Request a quote, demo, or consultation through our forms
+                    </li>
+                    <li>
+                      Submit a job or internship application on our Careers page
+                    </li>
+                    <li>
+                      Contact us via email, WhatsApp, phone, or our AI
+                      assistant
+                    </li>
+                  </ul>
+                  <p>The personal information collected may include:</p>
+                  <ul>
+                    <li>
+                      Name and contact details (email address, phone / WhatsApp
+                      number)
+                    </li>
+                    <li>
+                      Business details (company name, website URL, industry)
+                    </li>
+                    <li>
+                      Project requirements, budgets, and technical
+                      specifications
+                    </li>
+                    <li>
+                      Billing and transaction references (processed securely via
+                      authorized payment gateways)
+                    </li>
+                  </ul>
 
-            <div className="privacy-section">
-              <h2>7. Data Retention</h2>
-              <p>
-                We will retain your personal information only for as long as necessary to fulfill the purposes outlined 
-                in this privacy policy, unless a longer retention period is required or permitted by law. When we no longer 
-                need your information, we will securely delete or anonymize it.
-              </p>
-            </div>
+                  <h3>2.2 Automatically Collected Information</h3>
+                  <p>
+                    When you browse our website, certain technical data is
+                    collected automatically for analytics and security:
+                  </p>
+                  <ul>
+                    <li>IP address, browser type, and version</li>
+                    <li>Device type, screen resolution, and operating system</li>
+                    <li>Referring URLs, pages visited, and session duration</li>
+                    <li>Cookies and local storage preferences</li>
+                  </ul>
+                </article>
 
-            <div className="privacy-section">
-              <h2>8. Your Privacy Rights</h2>
-              <p>Depending on your location, you may have the following rights regarding your personal information:</p>
-              <ul>
-                <li><strong>Access:</strong> Request access to your personal information</li>
-                <li><strong>Correction:</strong> Request correction of inaccurate or incomplete information</li>
-                <li><strong>Deletion:</strong> Request deletion of your personal information</li>
-                <li><strong>Objection:</strong> Object to the processing of your personal information</li>
-                <li><strong>Restriction:</strong> Request restriction of processing your personal information</li>
-                <li><strong>Data Portability:</strong> Request transfer of your data to another service</li>
-                <li><strong>Withdraw Consent:</strong> Withdraw your consent at any time</li>
-              </ul>
-              <p>To exercise these rights, please contact us at <a href="mailto:inaialgo@gmail.com">inaialgo@gmail.com</a></p>
-            </div>
+                <article id="how-we-use" className="privacy-section">
+                  <h2>3. How We Use Your Information</h2>
+                  <p>We use the information we collect to:</p>
+                  <ul>
+                    <li>
+                      Deliver, operate, and maintain our websites, software,
+                      CRM, and AI services
+                    </li>
+                    <li>
+                      Prepare accurate project proposals, quotations, and
+                      consultations
+                    </li>
+                    <li>
+                      Improve user experience, interface speed, and platform
+                      reliability
+                    </li>
+                    <li>
+                      Send project updates, technical notices, security alerts,
+                      and support responses
+                    </li>
+                    <li>
+                      Process payments, invoices, and contractual milestones
+                    </li>
+                    <li>
+                      Detect and prevent fraudulent, unauthorized, or abusive
+                      activity
+                    </li>
+                  </ul>
+                </article>
 
-            <div className="privacy-section">
-              <h2>9. Third-Party Services</h2>
-              <p>
-                Our website may contain links to third-party websites or services that are not owned or controlled by us. 
-                We are not responsible for the privacy practices of these third parties. We encourage you to review the 
-                privacy policies of any third-party services you visit.
-              </p>
-            </div>
+                <article id="sharing" className="privacy-section">
+                  <h2>4. Sharing Your Information</h2>
+                  <p>
+                    We do not sell your personal information. We may share data
+                    only in the following circumstances:
+                  </p>
+                  <ul>
+                    <li>
+                      <strong>With Trusted Service Providers:</strong> Cloud
+                      hosting, analytics, payment processors, and communication
+                      APIs operating under strict confidentiality obligations
+                    </li>
+                    <li>
+                      <strong>For Business Transfers:</strong> In connection
+                      with a merger, restructuring, or asset transfer
+                    </li>
+                    <li>
+                      <strong>With Your Explicit Consent:</strong> Whenever you
+                      authorize us to integrate third-party tools on your behalf
+                    </li>
+                    <li>
+                      <strong>Legal Compliance:</strong> Where required by
+                      applicable Indian law, court order, or regulatory
+                      authority
+                    </li>
+                  </ul>
+                </article>
 
-            <div className="privacy-section">
-              <h2>10. Children's Privacy</h2>
-              <p>
-                Our services are not intended for children under the age of 13. We do not knowingly collect personal 
-                information from children under 13. If you are a parent or guardian and believe we have collected 
-                information from your child, please contact us immediately.
-              </p>
-            </div>
+                <article id="cookies" className="privacy-section">
+                  <h2>5. Cookies and Tracking Technologies</h2>
+                  <p>
+                    We use cookies and browser storage to maintain session
+                    state, remember preferences, and analyze site performance.
+                    You can configure your browser settings to refuse or clear
+                    cookies at any time, though some interactive features may
+                    be affected.
+                  </p>
+                  <ul>
+                    <li>
+                      <strong>Essential Storage:</strong> Required for core
+                      navigation, authentication sessions, and security
+                    </li>
+                    <li>
+                      <strong>Analytics Cookies:</strong> Help us understand
+                      page performance and visitor navigation patterns
+                    </li>
+                    <li>
+                      <strong>Preference Storage:</strong> Remembers saved blog
+                      bookmarks and UI preferences
+                    </li>
+                  </ul>
+                </article>
 
-            <div className="privacy-section">
-              <h2>11. International Data Transfers</h2>
-              <p>
-                Your information may be transferred to and maintained on computers located outside of your state, province, 
-                country, or other governmental jurisdiction where data protection laws may differ. By using our services, 
-                you consent to such transfers.
-              </p>
-            </div>
+                <article id="security" className="privacy-section">
+                  <h2>6. Data Security</h2>
+                  <p>
+                    We implement industry-standard technical and organizational
+                    safeguards to protect your personal and project data. While
+                    no internet transmission or electronic storage system can
+                    guarantee absolute security, we actively maintain:
+                  </p>
+                  <ul>
+                    <li>HTTPS / TLS encryption for data in transit</li>
+                    <li>Role-based access controls and token authentication</li>
+                    <li>Input validation and API rate-limiting protections</li>
+                    <li>Regular backups and recovery procedures</li>
+                  </ul>
+                </article>
 
-            <div className="privacy-section">
-              <h2>12. Updates to This Policy</h2>
-              <p>
-                We may update this privacy policy from time to time. We will notify you of any changes by posting the 
-                new privacy policy on this page and updating the "Last updated" date. We encourage you to review this 
-                privacy policy periodically for any changes.
-              </p>
-            </div>
+                <article id="retention" className="privacy-section">
+                  <h2>7. Data Retention</h2>
+                  <p>
+                    We retain personal and project information only for as long
+                    as necessary to fulfill the purposes outlined in this policy,
+                    deliver contracted services, or comply with legal and
+                    accounting obligations. Once no longer required, data is
+                    securely deleted or anonymized.
+                  </p>
+                </article>
 
-            <div className="privacy-section">
-              <h2>13. Contact Us</h2>
-              <p>If you have any questions or concerns about this privacy policy, please contact us:</p>
-              <div className="contact-info">
-                <p><strong>Email:</strong> <a href="mailto:inaialgo@gmail.com">inaialgo@gmail.com</a></p>
-                <p><strong>WhatsApp:</strong> <a href="https://wa.me/918787222966" target="_blank" rel="noopener noreferrer">+91 8787222966</a></p>
-                <p><strong>Location:</strong> Bengaluru, India</p>
+                <article id="rights" className="privacy-section">
+                  <h2>8. Your Privacy Rights</h2>
+                  <p>
+                    Depending on applicable laws, you have the right to request:
+                  </p>
+                  <ul>
+                    <li>
+                      <strong>Access:</strong> A copy of the personal data we
+                      hold about you
+                    </li>
+                    <li>
+                      <strong>Correction:</strong> Updates to inaccurate or
+                      incomplete information
+                    </li>
+                    <li>
+                      <strong>Deletion:</strong> Removal of your personal data
+                      where no legal retention applies
+                    </li>
+                    <li>
+                      <strong>Withdraw Consent:</strong> Opt out of optional
+                      communications at any time
+                    </li>
+                  </ul>
+                  <p>
+                    To exercise any of these rights, email us at{" "}
+                    <a href="mailto:inaialgo@gmail.com">inaialgo@gmail.com</a>.
+                  </p>
+                </article>
+
+                <article id="third-party" className="privacy-section">
+                  <h2>9. Third-Party Services</h2>
+                  <p>
+                    Our website and products may link to or integrate with
+                    third-party platforms (such as Google OAuth, WhatsApp,
+                    payment gateways, or external live project demos). We are
+                    not responsible for the privacy practices of external sites
+                    and encourage you to review their respective policies.
+                  </p>
+                </article>
+
+                <article id="children" className="privacy-section">
+                  <h2>10. Children&apos;s Privacy</h2>
+                  <p>
+                    Our services are intended for businesses and individuals
+                    aged 18 and older (or at least 13 with parental consent). We
+                    do not knowingly collect personal information from children
+                    under 13.
+                  </p>
+                </article>
+
+                <article id="transfers" className="privacy-section">
+                  <h2>11. International Data Transfers</h2>
+                  <p>
+                    Because we utilize global cloud hosting and edge CDN
+                    infrastructure, your information may be processed on
+                    servers located outside your immediate state or country,
+                    subject to appropriate data protection safeguards.
+                  </p>
+                </article>
+
+                <article id="updates" className="privacy-section">
+                  <h2>12. Updates to This Policy</h2>
+                  <p>
+                    We may update this Privacy Policy periodically to reflect
+                    new features, services, or legal requirements. Any revisions
+                    will be posted on this page with an updated revision date.
+                  </p>
+                </article>
+
+                <article id="contact" className="privacy-section">
+                  <h2>13. Contact Us</h2>
+                  <p>
+                    If you have questions, data requests, or concerns regarding
+                    this Privacy Policy, please reach out to us:
+                  </p>
+                  <div className="privacy-contact-card">
+                    <p>
+                      <strong>Email:</strong>{" "}
+                      <a href="mailto:inaialgo@gmail.com">inaialgo@gmail.com</a>
+                    </p>
+                    <p>
+                      <strong>WhatsApp:</strong>{" "}
+                      <a
+                        href="https://wa.me/918787222966"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        +91 87872 22966
+                      </a>
+                    </p>
+                    <p>
+                      <strong>Location:</strong> Bengaluru, Karnataka, India
+                    </p>
+                    <p>
+                      <strong>Quick Link:</strong>{" "}
+                      <Link to="/contact">Open Contact Page →</Link>
+                    </p>
+                  </div>
+                </article>
+
+                <div className="privacy-acknowledgment">
+                  <p>
+                    <strong>
+                      By using our website and services, you acknowledge that
+                      you have read and understood this Privacy Policy and agree
+                      to its terms.
+                    </strong>
+                  </p>
+                </div>
               </div>
             </div>
-
-            <div className="privacy-acknowledgment">
-              <p>
-                <strong>By using our website and services, you acknowledge that you have read and understood this Privacy Policy 
-                and agree to its terms.</strong>
-              </p>
-            </div>
-
           </div>
-        </div>
-      </section>
-    </div>
-        </>
-    );
+        </section>
+      </main>
+    </>
+  );
 }
 
 export default PrivacyPolicy;

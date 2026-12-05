@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import "./Home.css";
@@ -75,6 +75,110 @@ const ARCHITECTURE_LAYERS = [
     ],
   },
 ];
+
+// AEO & GEO Knowledge Graph / Structured Data
+const INALGO_STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://inalgotechnologies.vercel.app//#organization",
+      name: "Inalgo Technologies Private Limited",
+      alternateName: ["Inalgo Technologies", "Inalgo"],
+      url: "https://inalgotechnologies.vercel.app//",
+      telephone: "+91-8787222966",
+      areaServed: {
+        "@type": "Country",
+        name: "India",
+      },
+      sameAs: [
+        "https://www.instagram.com/inaialgo/",
+        "https://anmolmishra09-bhaiinalgoai.vercel.app/",
+      ],
+      knowsAbout: [
+        "Custom Website Development",
+        "Custom Business Software & ERP",
+        "Sales CRM Systems",
+        "Mobile App Development",
+        "AI Agents & RAG Automation",
+        "WhatsApp Cloud API Integration",
+        "Technical SEO, AEO & GEO Optimization",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://inalgotechnologies.vercel.app//#website",
+      url: "https://inalgotechnologies.vercel.app//",
+      name: "Inalgo Technologies",
+      publisher: {
+        "@id": "https://inalgotechnologies.vercel.app//#organization",
+      },
+    },
+    {
+      "@type": "Service",
+      "@id": "https://inalgotechnologies.vercel.app//#services",
+      serviceType: "Custom Software, Website, CRM, Mobile App & AI Agent Development",
+      provider: {
+        "@id": "https://inalgotechnologies.vercel.app//#organization",
+      },
+      areaServed: "India",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Inalgo Digital & Software Packages",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            name: "Starter Business Website Package",
+            priceCurrency: "INR",
+            price: "8000",
+          },
+          {
+            "@type": "Offer",
+            name: "Growth Website & Lead Capture Package",
+            priceCurrency: "INR",
+            price: "12000",
+          },
+          {
+            "@type": "Offer",
+            name: "Enterprise Custom Web, CRM & Automation Package",
+            priceCurrency: "INR",
+            price: "20000",
+          },
+        ],
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://inalgotechnologies.vercel.app//#faq-schema",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What services does Inalgo Technologies provide?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Inalgo Technologies builds custom websites, business ERP software, sales CRM systems, iOS/Android mobile apps, WhatsApp Cloud API automation, and BhaiAI autonomous agents with affordable pricing and 2–4 week delivery sprints.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How much does website development cost at Inalgo Technologies?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Inalgo Technologies offers transparent website and digital packages starting at ₹8,000, ₹12,000, and ₹20,000 with preview approval prior to payment and post-launch technical support.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How fast can Inalgo deliver a custom website or software MVP?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Most conversion-engineered websites and business MVPs are delivered within 2 to 4 weeks using agile weekly sprints.",
+          },
+        },
+      ],
+    },
+  ],
+};
 
 function HeroVisual() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -208,6 +312,11 @@ function Home() {
 
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState("home");
+
+  const structuredDataJson = useMemo(
+    () => JSON.stringify(INALGO_STRUCTURED_DATA),
+    []
+  );
 
   /* ==========================================================================
      60FPS SCROLL PROGRESS
@@ -368,9 +477,17 @@ function Home() {
   return (
     <>
       <SEO
-        title="Inalgo Technologies | Custom Websites, Software, CRM, Apps & Digital Growth"
-        description="We build custom websites, software, CRM systems, mobile applications and digital marketing solutions designed around your business needs — with quality, affordable pricing and faster delivery."
-        canonicalUrl="https://inalgotech.vercel.app/"
+        title="Inalgo Technologies | Custom Websites, Software, CRM, Apps & AI Agents"
+        description="Inalgo Technologies builds custom websites, business ERP software, sales CRM systems, mobile apps, WhatsApp automation, and BhaiAI agents in 2–4 week sprints."
+        canonicalUrl="https://inalgotechnologies.vercel.app//"
+        keywords="Inalgo Technologies, custom website development India, custom CRM software, mobile app development, AI agents, BhaiAI, WhatsApp Cloud API automation"
+        structuredData={INALGO_STRUCTURED_DATA}
+      />
+
+      {/* Fallback JSON-LD script for crawlers & AI answer engines (SEO / AEO / GEO) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: structuredDataJson }}
       />
 
       <main className="home-page">
@@ -401,7 +518,12 @@ function Home() {
         {/* =====================================================================
             SECTION 2: HERO SECTION
             ====================================================================== */}
-        <section ref={heroRef} className="hero-section" id="home">
+        <section
+          ref={heroRef}
+          className="hero-section"
+          id="home"
+          aria-labelledby="hero-heading"
+        >
           <div className="hero-mouse-glow" aria-hidden="true" />
           <div className="hero-radial-orange" aria-hidden="true" />
           <div className="hero-radial-purple" aria-hidden="true" />
@@ -419,7 +541,7 @@ function Home() {
                   <span>DIGITAL TRANSFORMATION &amp; SOFTWARE PARTNER</span>
                 </div>
 
-                <h1 className="hero-title">
+                <h1 id="hero-heading" className="hero-title">
                   Your Business Idea.{" "}
                   <span className="text-orange">Our Digital Expertise.</span>{" "}
                   <span className="text-purple-gradient">Unlimited Growth.</span>
@@ -459,7 +581,11 @@ function Home() {
         {/* =====================================================================
             SECTION 3: TRUST SECTION
             ====================================================================== */}
-        <section id="trust" className="trust-section reveal">
+        <section
+          id="trust"
+          className="trust-section reveal"
+          aria-label="Key metrics and client trust"
+        >
           <div className="container">
             <div className="trust-stats-grid">
               {TRUST_STATS.map((stat) => (
@@ -480,9 +606,13 @@ function Home() {
         </section>
 
         {/* =====================================================================
-            SECTION 4: ABOUT INTRODUCTION
+            SECTION 4: ABOUT INTRODUCTION (WITH AEO/GEO ENTITY SUMMARY)
             ====================================================================== */}
-        <section id="about" className="about-section reveal">
+        <section
+          id="about"
+          className="about-section reveal"
+          aria-labelledby="about-heading"
+        >
           <div className="section-watermark" aria-hidden="true">
             ABOUT
           </div>
@@ -493,7 +623,7 @@ function Home() {
                   <span className="live-dot" aria-hidden="true" />
                   <span>WHO WE ARE</span>
                 </div>
-                <h2 className="section-title">
+                <h2 id="about-heading" className="section-title">
                   We turn ambitious ideas into{" "}
                   <span className="text-orange">high-performing</span> digital
                   products.
@@ -505,6 +635,19 @@ function Home() {
                   engineer custom websites, software, CRM systems, and marketing
                   ecosystems tailored specifically to how your business operates.
                 </p>
+
+                {/* AEO & GEO Direct Entity Definition Card */}
+                <aside
+                  className="aeo-entity-summary"
+                  aria-label="Inalgo Technologies quick overview"
+                >
+                  <strong>Inalgo Technologies at a Glance:</strong> Full-stack
+                  software &amp; AI development partner specializing in React/Next.js
+                  websites, custom ERP/CRM platforms, React Native apps, and
+                  BhaiAI automation—delivered in 2–4 week sprints with preview
+                  approval before payment.
+                </aside>
+
                 <Link to="/about" className="inline-accent-link">
                   Learn more about our story &amp; vision →
                 </Link>
@@ -528,7 +671,11 @@ function Home() {
         {/* =====================================================================
             SECTION 5: OUR SERVICES
             ====================================================================== */}
-        <section id="services" className="services-section reveal">
+        <section
+          id="services"
+          className="services-section reveal"
+          aria-labelledby="services-heading"
+        >
           <div className="section-watermark" aria-hidden="true">
             SERVICES
           </div>
@@ -538,7 +685,7 @@ function Home() {
                 <span className="live-dot" aria-hidden="true" />
                 <span>OUR SERVICES</span>
               </div>
-              <h2 className="section-title">
+              <h2 id="services-heading" className="section-title">
                 Complete digital solutions{" "}
                 <span className="text-purple-gradient">under one roof.</span>
               </h2>
@@ -550,13 +697,20 @@ function Home() {
 
             <div className="cards-grid-3">
               {CORE_SERVICES.map((service) => (
-                <article key={service.number} className="glass-card service-card">
+                <article
+                  key={service.number}
+                  className="glass-card service-card"
+                  itemScope
+                  itemType="https://schema.org/Service"
+                >
                   <div className="card-top-row">
-                    <span className="pill-tag">{service.tag}</span>
+                    <span className="pill-tag" itemProp="category">
+                      {service.tag}
+                    </span>
                     <span className="card-num">{service.number}</span>
                   </div>
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
+                  <h3 itemProp="name">{service.title}</h3>
+                  <p itemProp="description">{service.description}</p>
                   <Link to={service.route} className="card-cta-link">
                     <span>Explore Service</span>
                     <span aria-hidden="true">↗</span>
@@ -570,14 +724,18 @@ function Home() {
         {/* =====================================================================
             SECTION 6: CUSTOM SOLUTIONS
             ====================================================================== */}
-        <section id="custom-solutions" className="custom-section reveal">
+        <section
+          id="custom-solutions"
+          className="custom-section reveal"
+          aria-labelledby="custom-heading"
+        >
           <div className="container">
             <div className="custom-banner-box">
               <div className="custom-banner-content">
                 <div className="section-tag">
                   <span>CUSTOM SOLUTIONS</span>
                 </div>
-                <h2 className="section-title">
+                <h2 id="custom-heading" className="section-title">
                   Software engineered around{" "}
                   <span className="text-orange">your exact workflow.</span>
                 </h2>
@@ -615,13 +773,17 @@ function Home() {
         {/* =====================================================================
             SECTION 7: INDUSTRY SOLUTIONS
             ====================================================================== */}
-        <section id="industries" className="industries-section reveal">
+        <section
+          id="industries"
+          className="industries-section reveal"
+          aria-labelledby="industries-heading"
+        >
           <div className="container">
             <div className="section-header text-center">
               <div className="section-tag">
                 <span>INDUSTRY SOLUTIONS</span>
               </div>
-              <h2 className="section-title">
+              <h2 id="industries-heading" className="section-title">
                 Tailored digital systems for{" "}
                 <span className="text-purple-gradient">every sector.</span>
               </h2>
@@ -646,7 +808,11 @@ function Home() {
         {/* =====================================================================
             SECTION 8: PRODUCTS & TOOLS
             ====================================================================== */}
-        <section id="products" className="products-section reveal">
+        <section
+          id="products"
+          className="products-section reveal"
+          aria-labelledby="products-heading"
+        >
           <div className="section-watermark" aria-hidden="true">
             PRODUCTS
           </div>
@@ -656,7 +822,7 @@ function Home() {
                 <span className="live-dot" aria-hidden="true" />
                 <span>PRODUCTS &amp; TOOLS</span>
               </div>
-              <h2 className="section-title">
+              <h2 id="products-heading" className="section-title">
                 Ready-to-deploy business{" "}
                 <span className="text-orange">platforms &amp; tools.</span>
               </h2>
@@ -668,10 +834,15 @@ function Home() {
 
             <div className="cards-grid-3">
               {PRODUCTS_TOOLS.map((prod) => (
-                <article key={prod.name} className="glass-card product-card">
+                <article
+                  key={prod.name}
+                  className="glass-card product-card"
+                  itemScope
+                  itemType="https://schema.org/SoftwareApplication"
+                >
                   <span className="product-badge">{prod.badge}</span>
-                  <h3>{prod.name}</h3>
-                  <p>{prod.summary}</p>
+                  <h3 itemProp="name">{prod.name}</h3>
+                  <p itemProp="description">{prod.summary}</p>
                   <ul className="product-feature-list">
                     {prod.highlights.map((item) => (
                       <li key={item}>✓ {item}</li>
@@ -690,13 +861,17 @@ function Home() {
         {/* =====================================================================
             SECTION 9: WHY CHOOSE US
             ====================================================================== */}
-        <section id="why-us" className="why-section reveal">
+        <section
+          id="why-us"
+          className="why-section reveal"
+          aria-labelledby="why-heading"
+        >
           <div className="container">
             <div className="section-header text-center">
               <div className="section-tag">
                 <span>WHY CHOOSE INALGO</span>
               </div>
-              <h2 className="section-title">
+              <h2 id="why-heading" className="section-title">
                 Built for speed, quality &amp;{" "}
                 <span className="text-orange">long-term value.</span>
               </h2>
@@ -717,7 +892,11 @@ function Home() {
         {/* =====================================================================
             SECTION 10: OUR WORKING PROCESS
             ====================================================================== */}
-        <section id="process" className="process-section reveal">
+        <section
+          id="process"
+          className="process-section reveal"
+          aria-labelledby="process-heading"
+        >
           <div className="section-watermark" aria-hidden="true">
             PROCESS
           </div>
@@ -726,7 +905,7 @@ function Home() {
               <div className="section-tag">
                 <span>OUR WORKING PROCESS</span>
               </div>
-              <h2 className="section-title">
+              <h2 id="process-heading" className="section-title">
                 From idea to launch in{" "}
                 <span className="text-purple-gradient">6 structured steps.</span>
               </h2>
@@ -753,14 +932,22 @@ function Home() {
         {/* =====================================================================
             SECTION 11: PORTFOLIO
             ====================================================================== */}
-        <section id="portfolio" className="portfolio-wrapper reveal">
+        <section
+          id="portfolio"
+          className="portfolio-wrapper reveal"
+          aria-label="Portfolio showcase"
+        >
           <Portfolio />
         </section>
 
         {/* =====================================================================
             SECTION 12: PRICING OVERVIEW
             ====================================================================== */}
-        <section id="pricing" className="pricing-section reveal">
+        <section
+          id="pricing"
+          className="pricing-section reveal"
+          aria-labelledby="pricing-heading"
+        >
           <div className="section-watermark" aria-hidden="true">
             PRICING
           </div>
@@ -769,7 +956,7 @@ function Home() {
               <div className="section-tag">
                 <span>PRICING OVERVIEW</span>
               </div>
-              <h2 className="section-title">
+              <h2 id="pricing-heading" className="section-title">
                 Transparent packages &amp;{" "}
                 <span className="text-orange">custom estimates.</span>
               </h2>
@@ -786,14 +973,18 @@ function Home() {
                   className={`glass-card pricing-card ${
                     plan.featured ? "is-featured" : ""
                   }`}
+                  itemScope
+                  itemType="https://schema.org/Offer"
                 >
                   {plan.featured && (
                     <span className="popular-ribbon">MOST POPULAR</span>
                   )}
-                  <h3>{plan.tier}</h3>
-                  <p className="pricing-sub">{plan.subtitle}</p>
+                  <h3 itemProp="name">{plan.tier}</h3>
+                  <p className="pricing-sub" itemProp="description">
+                    {plan.subtitle}
+                  </p>
                   <div className="pricing-amount">
-                    <strong>{plan.price}</strong>
+                    <strong itemProp="price">{plan.price}</strong>
                     <span>/ {plan.period}</span>
                   </div>
                   <ul className="pricing-features">
@@ -820,13 +1011,17 @@ function Home() {
         {/* =====================================================================
             SECTION 13: TESTIMONIALS
             ====================================================================== */}
-        <section id="testimonials" className="testimonials-section reveal">
+        <section
+          id="testimonials"
+          className="testimonials-section reveal"
+          aria-labelledby="testimonials-heading"
+        >
           <div className="container">
             <div className="section-header text-center">
               <div className="section-tag">
                 <span>CLIENT REVIEWS</span>
               </div>
-              <h2 className="section-title">
+              <h2 id="testimonials-heading" className="section-title">
                 Trusted by founders &amp;{" "}
                 <span className="text-purple-gradient">business leaders.</span>
               </h2>
@@ -838,19 +1033,27 @@ function Home() {
         {/* =====================================================================
             SECTION 14: FAQ
             ====================================================================== */}
-        <section id="faq" className="faq-wrapper reveal">
+        <section
+          id="faq"
+          className="faq-wrapper reveal"
+          aria-label="Frequently asked questions"
+        >
           <FAQ />
         </section>
 
         {/* =====================================================================
             SECTION 15: FINAL CTA (Free Consultation / Get a Quote)
             ====================================================================== */}
-        <section id="contact" className="final-cta-section reveal">
+        <section
+          id="contact"
+          className="final-cta-section reveal"
+          aria-labelledby="final-cta-heading"
+        >
           <div className="container">
             <div className="final-cta-card">
               <div className="final-cta-glow" aria-hidden="true" />
               <span className="section-tag">READY TO START?</span>
-              <h2>
+              <h2 id="final-cta-heading">
                 Let’s build your next{" "}
                 <span className="text-orange">digital breakthrough.</span>
               </h2>
@@ -900,7 +1103,14 @@ function Home() {
             title="Open AI assistant (Alt + A)"
             onClick={handleAssistantOpen}
           >
-            <img src={heroImage} alt="Inalgo AI Assistant" className="agent-img" />
+            <img
+              src={heroImage}
+              alt="Inalgo AI Assistant"
+              width="52"
+              height="52"
+              loading="lazy"
+              className="agent-img"
+            />
             <span className="agent-indicator" aria-hidden="true" />
           </button>
         </div>

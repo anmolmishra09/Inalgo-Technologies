@@ -365,7 +365,8 @@ body.menu-open {
   transition: color 0.2s ease;
 }
 
-.signin-text-link:hover {
+.signin-text-link:hover,
+.signin-text-link[aria-current="page"] {
   color: var(--text-primary);
 }
 
@@ -739,6 +740,7 @@ body.menu-open {
 
 .nav-link:focus-visible,
 .quote-btn:focus-visible,
+.signin-text-link:focus-visible,
 .menu-toggle:focus-visible,
 .nav-close-btn:focus-visible,
 .mobile-cta-btn:focus-visible,

@@ -158,10 +158,27 @@
 
 .pr-lead {
   max-width: 680px;
-  margin: 0 auto 24px;
+  margin: 0 auto 22px;
   font-size: 1.04rem;
   line-height: 1.72;
   color: var(--text-secondary);
+}
+
+.aeo-pricing-summary {
+  max-width: 780px;
+  margin: 0 auto 24px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(168, 139, 239, 0.08);
+  border-left: 3px solid var(--accent-purple);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.aeo-pricing-summary strong {
+  color: var(--accent-purple);
 }
 
 .pr-value-badges {

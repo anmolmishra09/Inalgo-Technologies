@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "./FAQ.css";
+
+const SITE_URL = "https://inalgotechnologies.vercel.app";
 
 const FAQS = [
   {
@@ -50,15 +52,60 @@ const FAQS = [
   },
 ];
 
+function buildFaqSchema(items) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "Inalgo Technologies Private Limited",
+        alternateName: ["Inalgo Technologies", "Inalgo"],
+        url: `${SITE_URL}/`,
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        url: `${SITE_URL}/#faq`,
+        name: "Inalgo Technologies Frequently Asked Questions",
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        mainEntity: items.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      },
+    ],
+  };
+}
+
 function FAQ() {
   const [openIndex, setOpenIndex] = useState(0);
+
+  const faqSchemaJson = useMemo(() => JSON.stringify(buildFaqSchema(FAQS)), []);
 
   const toggleFAQ = (index) => {
     setOpenIndex((prev) => (prev === index ? null : index));
   };
 
   return (
-    <section className="faq-section" aria-labelledby="faq-heading">
+    <section
+      id="faq"
+      className="faq-section"
+      aria-labelledby="faq-heading"
+      itemScope
+      itemType="https://schema.org/FAQPage"
+    >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: faqSchemaJson }}
+      />
+
       <div className="faq-radial-glow" aria-hidden="true" />
       <div className="faq-watermark" aria-hidden="true">
         FAQ
@@ -82,7 +129,7 @@ function FAQ() {
           </p>
         </div>
 
-        <div className="faq-grid">
+        <dl className="faq-grid">
           {FAQS.map((faq, index) => {
             const isOpen = openIndex === index;
             const answerId = `faq-answer-${index}`;
@@ -91,64 +138,74 @@ function FAQ() {
               <div
                 key={faq.question}
                 className={`faq-item ${isOpen ? "faq-item-open" : ""}`}
+                itemScope
+                itemProp="mainEntity"
+                itemType="https://schema.org/Question"
               >
-                <button
-                  type="button"
-                  className="faq-question"
-                  aria-expanded={isOpen}
-                  aria-controls={answerId}
-                  onClick={() => toggleFAQ(index)}
-                >
-                  <span className="faq-question-left">
-                    <span className="faq-num">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="faq-question-text">{faq.question}</span>
-                  </span>
-
-                  <span
-                    className={`faq-icon ${isOpen ? "faq-icon-open" : ""}`}
-                    aria-hidden="true"
+                <dt className="faq-question-term">
+                  <button
+                    type="button"
+                    className="faq-question"
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
+                    onClick={() => toggleFAQ(index)}
                   >
-                    {isOpen ? (
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M5 12h14" />
-                      </svg>
-                    ) : (
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M5 12h14" />
-                        <path d="M12 5v14" />
-                      </svg>
-                    )}
-                  </span>
-                </button>
+                    <span className="faq-question-left">
+                      <span className="faq-num">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="faq-question-text" itemProp="name">
+                        {faq.question}
+                      </span>
+                    </span>
 
-                <div
+                    <span
+                      className={`faq-icon ${isOpen ? "faq-icon-open" : ""}`}
+                      aria-hidden="true"
+                    >
+                      {isOpen ? (
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M5 12h14" />
+                        </svg>
+                      ) : (
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M5 12h14" />
+                          <path d="M12 5v14" />
+                        </svg>
+                      )}
+                    </span>
+                  </button>
+                </dt>
+
+                <dd
                   id={answerId}
                   className={`faq-answer ${isOpen ? "faq-answer-open" : ""}`}
+                  itemScope
+                  itemProp="acceptedAnswer"
+                  itemType="https://schema.org/Answer"
                 >
                   <div className="faq-answer-content">
-                    <p>{faq.answer}</p>
+                    <p itemProp="text">{faq.answer}</p>
                   </div>
-                </div>
+                </dd>
               </div>
             );
           })}
-        </div>
+        </dl>
 
         <div className="faq-bottom-note">
           <p>

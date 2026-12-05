@@ -4,6 +4,8 @@ import Toast from "../components/Toast";
 import SEO from "../components/SEO";
 import "./Contact.css";
 
+const SITE_URL = "https://inalgotechnologies.vercel.app";
+
 const CONTACT = {
   email: "inaialgo@gmail.com",
   whatsapp: "918787222966",
@@ -44,6 +46,66 @@ const TIMELINE_OPTIONS = [
   "2–3 Months",
   "Flexible",
 ];
+
+const CONTACT_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Inalgo Technologies Private Limited",
+      alternateName: ["Inalgo Technologies", "Inalgo"],
+      url: `${SITE_URL}/`,
+      email: CONTACT.email,
+      telephone: "+91-8787222966",
+      sameAs: [CONTACT.linkedin, CONTACT.github, CONTACT.instagram],
+    },
+    {
+      "@type": "ContactPage",
+      "@id": `${SITE_URL}/contact#contactpage`,
+      url: `${SITE_URL}/contact`,
+      name: "Contact & Free Consultation | Inalgo Technologies",
+      description:
+        "Contact Inalgo Technologies for custom websites, software, CRM systems, mobile apps, AI agents, and digital marketing. Response within 24 hours.",
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      mainEntity: {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Bengaluru",
+          addressRegion: "Karnataka",
+          addressCountry: "IN",
+        },
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: "+91-8787222966",
+            email: CONTACT.email,
+            contactType: "Customer Service & Sales",
+            areaServed: ["IN", "Worldwide"],
+            availableLanguage: ["English", "Hindi"],
+            hoursAvailable: {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+              ],
+              opens: "10:00",
+              closes: "20:00",
+            },
+          },
+        ],
+      },
+    },
+  ],
+};
 
 function Contact() {
   const location = useLocation();
@@ -182,43 +244,23 @@ function Contact() {
       <SEO
         title="Contact & Free Consultation | Inalgo Technologies"
         description="Get in touch with Inalgo Technologies for custom websites, software, CRM systems, mobile apps, AI agents, and digital marketing. Connect via WhatsApp, phone, email, or our project brief form."
-        canonicalUrl="https://inalgotech.vercel.app/contact"
+        canonicalUrl={`${SITE_URL}/contact`}
+        keywords="contact Inalgo Technologies, free software consultation, website development quote India, custom CRM inquiry, WhatsApp consultation"
         openGraph={{
-          url: "https://inalgotech.vercel.app/contact",
+          url: `${SITE_URL}/contact`,
           title: "Contact Inalgo Technologies | Free Consultation & Quotes",
           description:
             "Start a conversation with Inalgo Technologies for web development, custom software, CRM, mobile apps, SEO, and digital marketing.",
-          image: "https://inalgotech.vercel.app/logo.png",
+          image: `${SITE_URL}/logo.png`,
         }}
         twitter={{
-          url: "https://inalgotech.vercel.app/contact",
+          url: `${SITE_URL}/contact`,
           title: "Contact Inalgo Technologies",
           description:
             "Start a conversation with Inalgo Technologies for web development, custom software, CRM, mobile apps, SEO, and digital marketing.",
-          image: "https://inalgotech.vercel.app/logo.png",
+          image: `${SITE_URL}/logo.png`,
         }}
-        schemaOrg={{
-          "@context": "https://schema.org",
-          "@type": "ContactPage",
-          name: "Contact Inalgo Technologies",
-          description:
-            "Connect with Inalgo Technologies for project consultations, quotes, and technical support.",
-          url: "https://inalgotech.vercel.app/contact",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Bengaluru",
-            addressRegion: "Karnataka",
-            addressCountry: "IN",
-          },
-          contactPoint: [
-            {
-              "@type": "ContactPoint",
-              telephone: "+91-8787222966",
-              contactType: "Customer Service & Sales",
-              availableLanguage: ["English", "Hindi"],
-            },
-          ],
-        }}
+        schemaOrg={CONTACT_SCHEMA}
       />
 
       <main className="contact-page">
@@ -237,7 +279,10 @@ function Contact() {
         {/* ====================================================================
             HERO SECTION
             ==================================================================== */}
-        <section className="contact-hero">
+        <section
+          className="contact-hero"
+          aria-labelledby="contact-hero-heading"
+        >
           <div className="hero-radial-orange" aria-hidden="true" />
           <div className="hero-radial-purple" aria-hidden="true" />
           <div className="hero-grid" aria-hidden="true" />
@@ -251,7 +296,7 @@ function Contact() {
               <span>FREE CONSULTATION &amp; PROJECT ESTIMATES</span>
             </span>
 
-            <h1>
+            <h1 id="contact-hero-heading">
               Let&apos;s Build Something{" "}
               <span className="text-orange">Meaningful Together.</span>
             </h1>
@@ -302,12 +347,15 @@ function Contact() {
         {/* ====================================================================
             MAIN CONTACT CHANNELS & PROJECT BRIEF FORM
             ==================================================================== */}
-        <section className="contact-content">
+        <section
+          className="contact-content"
+          aria-labelledby="contact-channels-heading"
+        >
           <div className="container">
             <div className="contact-intro">
               <div>
                 <span className="section-kicker">GET IN TOUCH</span>
-                <h2>
+                <h2 id="contact-channels-heading">
                   Direct channels &amp;{" "}
                   <span className="text-purple-gradient">project brief.</span>
                 </h2>
@@ -318,6 +366,18 @@ function Contact() {
                 our call.
               </p>
             </div>
+
+            {/* AEO & GEO Direct Contact Answer Summary */}
+            <aside
+              className="aeo-contact-summary"
+              aria-label="How to contact Inalgo Technologies"
+            >
+              <strong>How to Reach Inalgo Technologies:</strong> Call or WhatsApp{" "}
+              <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a> or email{" "}
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>{" "}
+              ({CONTACT.hours}). Inquiries receive a response within 24 hours
+              for custom websites, CRM/ERP software, mobile apps, and AI agents.
+            </aside>
 
             <div className="contact-grid">
               {/* Left Column: Direct Channels */}
@@ -432,7 +492,7 @@ function Contact() {
                     </span>
                   </button>
 
-                  <div className="info-item static-item">
+                  <address className="info-item static-item">
                     <div className="info-icon location-icon" aria-hidden="true">
                       <svg viewBox="0 0 24 24">
                         <path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z" />
@@ -444,7 +504,7 @@ function Contact() {
                       <strong className="info-handle">{CONTACT.location}</strong>
                       <span className="info-subtext">{CONTACT.hours}</span>
                     </div>
-                  </div>
+                  </address>
                 </div>
 
                 <div className="client-note">
@@ -679,12 +739,12 @@ function Contact() {
         {/* ====================================================================
             LOCATION / MAP SECTION
             ==================================================================== */}
-        <section className="map-section">
+        <section className="map-section" aria-labelledby="map-section-heading">
           <div className="container">
             <div className="map-header">
               <div>
                 <span className="section-kicker">REGIONAL &amp; REMOTE DELIVERY</span>
-                <h2>
+                <h2 id="map-section-heading">
                   Serving Businesses{" "}
                   <span className="text-orange">Across India &amp; Beyond.</span>
                 </h2>

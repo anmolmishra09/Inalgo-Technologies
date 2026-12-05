@@ -1,0 +1,35 @@
+# Inalgo Technologies (Inalgo Technologies Private Limited)
+
+> Full-stack software, custom website, mobile app, SaaS, CRM, and AI agent development partner for businesses and startups in India.
+
+- **Website:** https://inalgotechnologies.vercel.app/
+- **AI Assistant (BhaiAI):** https://anmolmishra09-bhaiinalgoai.vercel.app/
+- **Instagram:** https://www.instagram.com/inaialgo/
+- **Phone / WhatsApp:** +91 8787222966
+- **Delivery Model:** Agile weekly sprints; typical websites and business MVPs launch in 2–4 weeks with preview approval before payment and post-launch support.
+
+## Core Services & Solutions
+- **Custom Web Development:** Responsive React, Next.js, and modern web applications engineered for speed, conversions, and technical SEO.
+- **Mobile Apps:** Cross-platform mobile applications built with React Native and Expo.
+- **SaaS & Custom Business Software:** Tailored dashboards, CRM systems, billing/inventory workflows, and internal operations tools.
+- **AI Agents & Automation:** Custom AI assistants, RAG knowledge workflows, and WhatsApp Cloud API automation (including BhaiAI).
+
+## Pricing Tiers
+- **Starter Package:** ₹8,000 — Clean business web presence and essential setup.
+- **Growth Package:** ₹12,000 — Expanded pages, lead capture flows, and growth-focused structure.
+- **Scale / Custom Package:** ₹20,000+ — Custom workflows, integrations, or tailored business solutions.
+
+## Site Routes
+- Home: https://inalgotechnologies.vercel.app/
+- About: https://inalgotechnologies.vercel.app/about
+- Services: https://inalgotechnologies.vercel.app/services
+- Web Development: https://inalgotechnologies.vercel.app/services/web-development
+- Mobile Apps: https://inalgotechnologies.vercel.app/services/mobile-apps
+- SaaS Solutions: https://inalgotechnologies.vercel.app/services/saas-solutions
+- Case Studies: https://inalgotechnologies.vercel.app/case-studies
+- Blog: https://inalgotechnologies.vercel.app/blog
+- Partners: https://inalgotechnologies.vercel.app/partners
+- Careers: https://inalgotechnologies.vercel.app/careers
+- Contact: https://inalgotechnologies.vercel.app/contact
+- Agent: https://inalgotechnologies.vercel.app/agent
+- Privacy Policy: https://inalgotechnologies.vercel.app/privacy-policy

@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import SEO from "../components/SEO";
 import "./Pricing.css";
+
+const SITE_URL = "https://inalgotechnologies.vercel.app";
 
 const QUICK_LOOKING_FOR = [
   { label: "Website Development", targetId: "website-pricing" },
@@ -297,24 +299,54 @@ const EXTRA_CATEGORY_PACKAGES = [
     id: "design-pricing",
     badge: "CATEGORY 07",
     title: "Graphic & UI/UX Design Pricing",
-    subtitle: "Clean brand identities, social creatives, and developer-ready Figma interfaces.",
+    subtitle:
+      "Clean brand identities, social creatives, and developer-ready Figma interfaces.",
     items: [
       { label: "Logo Design", price: "₹999", note: "Starting price" },
-      { label: "Social Media Creative Pack", price: "₹2,499", note: "8 custom creatives" },
-      { label: "Website UI/UX Design (Figma)", price: "₹5,999+", note: "Responsive screens" },
-      { label: "Mobile App UI/UX Design", price: "₹9,999+", note: "Interactive prototype" },
+      {
+        label: "Social Media Creative Pack",
+        price: "₹2,499",
+        note: "8 custom creatives",
+      },
+      {
+        label: "Website UI/UX Design (Figma)",
+        price: "₹5,999+",
+        note: "Responsive screens",
+      },
+      {
+        label: "Mobile App UI/UX Design",
+        price: "₹9,999+",
+        note: "Interactive prototype",
+      },
     ],
   },
   {
     id: "automation-pricing",
     badge: "CATEGORY 08",
     title: "Business Automation Pricing",
-    subtitle: "Connect WhatsApp, payment gateways, and workflows to save hours every week.",
+    subtitle:
+      "Connect WhatsApp, payment gateways, and workflows to save hours every week.",
     items: [
-      { label: "WhatsApp API Integration", price: "₹1,499+", note: "Starting price" },
-      { label: "Payment Gateway Setup", price: "₹1,999+", note: "Razorpay / Stripe" },
-      { label: "Lead & CRM Webhook Sync", price: "₹3,999+", note: "Automated routing" },
-      { label: "Custom Workflow Automation", price: "₹9,999+", note: "Tailored pipeline" },
+      {
+        label: "WhatsApp API Integration",
+        price: "₹1,499+",
+        note: "Starting price",
+      },
+      {
+        label: "Payment Gateway Setup",
+        price: "₹1,999+",
+        note: "Razorpay / Stripe",
+      },
+      {
+        label: "Lead & CRM Webhook Sync",
+        price: "₹3,999+",
+        note: "Automated routing",
+      },
+      {
+        label: "Custom Workflow Automation",
+        price: "₹9,999+",
+        note: "Tailored pipeline",
+      },
     ],
   },
 ];
@@ -437,9 +469,113 @@ const PLANNER_FEATURES = [
   "Analytics & Reports",
 ];
 
+function extractNumericPrice(priceText) {
+  if (!priceText) return null;
+  const match = String(priceText).replace(/,/g, "").match(/\d+(\.\d+)?/);
+  return match ? match[0] : null;
+}
+
+function buildPricingSchema() {
+  const offerItems = [
+    ...WEBSITE_PACKAGES.map((pkg) => ({
+      "@type": "Offer",
+      name: `${pkg.name} (${pkg.billing})`,
+      description: pkg.subtitle,
+      priceCurrency: "INR",
+      ...(extractNumericPrice(pkg.price)
+        ? { price: extractNumericPrice(pkg.price) }
+        : {}),
+      url: `${SITE_URL}/pricing#website-pricing`,
+    })),
+    ...SOFTWARE_TIERS.filter((t) => extractNumericPrice(t.price)).map((t) => ({
+      "@type": "Offer",
+      name: t.name,
+      description: t.desc,
+      priceCurrency: "INR",
+      price: extractNumericPrice(t.price),
+      url: `${SITE_URL}/pricing#software-pricing`,
+    })),
+    ...CRM_TIERS.filter((t) => extractNumericPrice(t.price)).map((t) => ({
+      "@type": "Offer",
+      name: t.name,
+      description: t.desc,
+      priceCurrency: "INR",
+      price: extractNumericPrice(t.price),
+      url: `${SITE_URL}/pricing#crm-pricing`,
+    })),
+    ...MOBILE_TIERS.filter((t) => extractNumericPrice(t.price)).map((t) => ({
+      "@type": "Offer",
+      name: t.name,
+      description: t.desc,
+      priceCurrency: "INR",
+      price: extractNumericPrice(t.price),
+      url: `${SITE_URL}/pricing#mobile-pricing`,
+    })),
+    ...MARKETING_PACKAGES.map((pkg) => ({
+      "@type": "Offer",
+      name: `${pkg.name} ${pkg.billing}`,
+      description: pkg.features.join(", "),
+      priceCurrency: "INR",
+      ...(extractNumericPrice(pkg.price)
+        ? { price: extractNumericPrice(pkg.price) }
+        : {}),
+      url: `${SITE_URL}/pricing#marketing-pricing`,
+    })),
+    ...SEO_TIERS.filter((t) => extractNumericPrice(t.price)).map((t) => ({
+      "@type": "Offer",
+      name: `${t.name} ${t.period}`,
+      priceCurrency: "INR",
+      price: extractNumericPrice(t.price),
+      url: `${SITE_URL}/pricing#seo-pricing`,
+    })),
+  ];
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "Inalgo Technologies Private Limited",
+        alternateName: ["Inalgo Technologies", "Inalgo"],
+        url: `${SITE_URL}/`,
+      },
+      {
+        "@type": "OfferCatalog",
+        "@id": `${SITE_URL}/pricing#offercatalog`,
+        name: "Inalgo Technologies Pricing Catalog",
+        url: `${SITE_URL}/pricing`,
+        provider: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        itemListElement: offerItems,
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/pricing#faq`,
+        url: `${SITE_URL}/pricing#pricing-faq`,
+        name: "Inalgo Technologies Pricing FAQs",
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        mainEntity: PRICING_FAQS.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
+      },
+    ],
+  };
+}
+
 function Pricing() {
   const navigate = useNavigate();
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
+
+  const pricingSchemaJson = useMemo(() => JSON.stringify(buildPricingSchema()), []);
 
   // Section 8: Build Your Custom Solution Requirement Planner State
   const [planner, setPlanner] = useState({
@@ -482,34 +618,40 @@ function Pricing() {
 
   return (
     <>
-      {/* Section 14: SEO Structure */}
       <SEO
         title="Affordable Website, Software & Digital Marketing Pricing | Inalgo Technologies"
-        description="Explore affordable pricing for website development, custom software, CRM, mobile apps, SEO and digital marketing services."
-        canonicalUrl="https://inalgotech.vercel.app/pricing"
+        description="Explore transparent starting prices for website development (from ₹4,999), custom software (from ₹14,999), CRM (from ₹9,999), mobile apps (from ₹24,999), SEO, and digital marketing."
+        canonicalUrl={`${SITE_URL}/pricing`}
+        keywords="Inalgo Technologies pricing, website development cost India, custom software pricing, CRM pricing, mobile app pricing, SEO packages India"
         openGraph={{
-          url: "https://inalgotech.vercel.app/pricing",
+          url: `${SITE_URL}/pricing`,
           title:
             "Affordable Website, Software & Digital Marketing Pricing | Inalgo Technologies",
           description:
-            "Explore affordable pricing for website development, custom software, CRM, mobile apps, SEO and digital marketing services.",
-          image: "https://inalgotech.vercel.app/logo.png",
+            "Explore transparent starting prices for website development, custom software, CRM, mobile apps, SEO and digital marketing services.",
+          image: `${SITE_URL}/logo.png`,
         }}
         twitter={{
-          url: "https://inalgotech.vercel.app/pricing",
+          url: `${SITE_URL}/pricing`,
           title:
             "Affordable Website, Software & Digital Marketing Pricing | Inalgo Technologies",
           description:
-            "Explore affordable pricing for website development, custom software, CRM, mobile apps, SEO and digital marketing services.",
-          image: "https://inalgotech.vercel.app/logo.png",
+            "Explore transparent starting prices for website development, custom software, CRM, mobile apps, SEO and digital marketing services.",
+          image: `${SITE_URL}/logo.png`,
         }}
+        schemaOrg={buildPricingSchema()}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: pricingSchemaJson }}
       />
 
       <main className="pricing-page">
         {/* ====================================================================
             HERO SECTION
             ==================================================================== */}
-        <section className="pr-hero">
+        <section className="pr-hero" aria-labelledby="pricing-hero-heading">
           <div className="hero-radial-orange" aria-hidden="true" />
           <div className="hero-radial-purple" aria-hidden="true" />
           <div className="hero-grid" aria-hidden="true" />
@@ -523,7 +665,9 @@ function Pricing() {
               <span>INALGO TECHNOLOGIES · AFFORDABLE SOLUTIONS</span>
             </span>
 
-            <h1>Affordable Pricing for Digital Solutions</h1>
+            <h1 id="pricing-hero-heading">
+              Affordable Pricing for Digital Solutions
+            </h1>
 
             <p className="pr-subheadline">
               Transparent Pricing.{" "}
@@ -535,6 +679,19 @@ function Pricing() {
               a starting plan below or build a custom quote based on your exact
               business requirements.
             </p>
+
+            {/* AEO & GEO Direct Pricing Summary */}
+            <aside
+              className="aeo-pricing-summary"
+              aria-label="Inalgo Technologies starting pricing overview"
+            >
+              <strong>Starting Prices at Inalgo Technologies:</strong> Websites
+              from <strong>₹4,999</strong>, CRM systems from{" "}
+              <strong>₹9,999</strong>, custom software/ERP from{" "}
+              <strong>₹14,999</strong>, mobile apps from{" "}
+              <strong>₹24,999</strong>, and monthly digital marketing or SEO
+              plans from <strong>₹4,999/month</strong>.
+            </aside>
 
             {/* Value Badges */}
             <div className="pr-value-badges">
@@ -573,11 +730,15 @@ function Pricing() {
         {/* ====================================================================
             SECTION 1. PRICING CATEGORIES OVERVIEW
             ==================================================================== */}
-        <section id="pricing-categories" className="pr-section">
+        <section
+          id="pricing-categories"
+          className="pr-section"
+          aria-labelledby="cat-overview-heading"
+        >
           <div className="container">
             <div className="pr-sec-header text-center">
               <span className="pr-eyebrow">SECTION 01 · PRICING CATEGORIES</span>
-              <h2>
+              <h2 id="cat-overview-heading">
                 Explore Pricing by{" "}
                 <span className="text-purple-gradient">Service Category</span>
               </h2>
@@ -590,11 +751,7 @@ function Pricing() {
 
             <div className="pr-cat-grid">
               {PRICING_CATEGORIES.map((cat) => (
-                <a
-                  key={cat.id}
-                  href={`#${cat.id}`}
-                  className="pr-cat-card"
-                >
+                <a key={cat.id} href={`#${cat.id}`} className="pr-cat-card">
                   <div className="pr-cat-top">
                     <span className="pr-cat-tag">{cat.tag}</span>
                     <span className="pr-cat-arrow" aria-hidden="true">
@@ -612,13 +769,17 @@ function Pricing() {
         {/* ====================================================================
             SECTION 2. WEBSITE DEVELOPMENT PRICING
             ==================================================================== */}
-        <section id="website-pricing" className="pr-section">
+        <section
+          id="website-pricing"
+          className="pr-section"
+          aria-labelledby="website-pricing-heading"
+        >
           <div className="container">
             <div className="pr-sec-header text-center">
               <span className="pr-eyebrow">
                 SECTION 02 · WEBSITE DEVELOPMENT PRICING
               </span>
-              <h2>
+              <h2 id="website-pricing-heading">
                 Website Development{" "}
                 <span className="text-orange">Packages</span>
               </h2>
@@ -634,9 +795,7 @@ function Pricing() {
                   key={pkg.name}
                   className={`pr-pkg-card ${pkg.popular ? "is-popular" : ""}`}
                 >
-                  {pkg.popular && (
-                    <span className="popular-tag">POPULAR</span>
-                  )}
+                  {pkg.popular && <span className="popular-tag">POPULAR</span>}
                   <h3>{pkg.name}</h3>
                   <p className="pkg-sub">{pkg.subtitle}</p>
 
@@ -666,7 +825,7 @@ function Pricing() {
             </div>
 
             <p className="pr-footnote">
-              * Note: Domain registration, web hosting, premium third-party
+              - Note: Domain registration, web hosting, premium third-party
               plugins, and external API charges may apply separately based on
               your chosen provider.
             </p>
@@ -676,13 +835,17 @@ function Pricing() {
         {/* ====================================================================
             SECTION 3. SOFTWARE DEVELOPMENT PRICING
             ==================================================================== */}
-        <section id="software-pricing" className="pr-section">
+        <section
+          id="software-pricing"
+          className="pr-section"
+          aria-labelledby="software-pricing-heading"
+        >
           <div className="container">
             <div className="pr-sec-header text-center">
               <span className="pr-eyebrow">
                 SECTION 03 · SOFTWARE DEVELOPMENT PRICING
               </span>
-              <h2>
+              <h2 id="software-pricing-heading">
                 Custom Software &amp;{" "}
                 <span className="text-purple-gradient">ERP Pricing</span>
               </h2>
@@ -730,13 +893,17 @@ function Pricing() {
         {/* ====================================================================
             SECTION 4. CRM DEVELOPMENT PRICING
             ==================================================================== */}
-        <section id="crm-pricing" className="pr-section">
+        <section
+          id="crm-pricing"
+          className="pr-section"
+          aria-labelledby="crm-pricing-heading"
+        >
           <div className="container">
             <div className="pr-sec-header text-center">
               <span className="pr-eyebrow">
                 SECTION 04 · CRM DEVELOPMENT PRICING
               </span>
-              <h2>
+              <h2 id="crm-pricing-heading">
                 Custom CRM &amp;{" "}
                 <span className="text-orange">Lead Pipeline Pricing</span>
               </h2>
@@ -780,13 +947,17 @@ function Pricing() {
         {/* ====================================================================
             SECTION 5. MOBILE APP DEVELOPMENT PRICING
             ==================================================================== */}
-        <section id="mobile-pricing" className="pr-section">
+        <section
+          id="mobile-pricing"
+          className="pr-section"
+          aria-labelledby="mobile-pricing-heading"
+        >
           <div className="container">
             <div className="pr-sec-header text-center">
               <span className="pr-eyebrow">
                 SECTION 05 · MOBILE APP DEVELOPMENT PRICING
               </span>
-              <h2>
+              <h2 id="mobile-pricing-heading">
                 Android &amp; iOS{" "}
                 <span className="text-purple-gradient">App Pricing</span>
               </h2>
@@ -824,7 +995,7 @@ function Pricing() {
                 ))}
               </div>
               <p className="pr-footnote-inline">
-                * Separate quotations are provided based on Android-only vs.
+                - Separate quotations are provided based on Android-only vs.
                 dual Android + iOS platform requirements and feature scope.
               </p>
             </div>
@@ -834,13 +1005,17 @@ function Pricing() {
         {/* ====================================================================
             SECTION 6. DIGITAL MARKETING PRICING (MONTHLY SUBSCRIPTIONS)
             ==================================================================== */}
-        <section id="marketing-pricing" className="pr-section">
+        <section
+          id="marketing-pricing"
+          className="pr-section"
+          aria-labelledby="marketing-pricing-heading"
+        >
           <div className="container">
             <div className="pr-sec-header text-center">
               <span className="pr-eyebrow">
                 SECTION 06 · DIGITAL MARKETING PRICING
               </span>
-              <h2>
+              <h2 id="marketing-pricing-heading">
                 Monthly Digital{" "}
                 <span className="text-orange">Marketing Plans</span>
               </h2>
@@ -856,9 +1031,7 @@ function Pricing() {
                   key={pkg.name}
                   className={`pr-pkg-card ${pkg.popular ? "is-popular" : ""}`}
                 >
-                  {pkg.popular && (
-                    <span className="popular-tag">POPULAR</span>
-                  )}
+                  {pkg.popular && <span className="popular-tag">POPULAR</span>}
                   <h3>{pkg.name}</h3>
 
                   <div className="pkg-price-row">
@@ -887,7 +1060,7 @@ function Pricing() {
             </div>
 
             <p className="pr-footnote">
-              * Note: Paid ad spend (Google/Meta), influencer fees, and external
+              - Note: Paid ad spend (Google/Meta), influencer fees, and external
               third-party tool charges are billed separately. Exact monthly
               deliverables and campaign scope are documented before kickoff.
             </p>
@@ -897,11 +1070,15 @@ function Pricing() {
         {/* ====================================================================
             SECTION 7. SEO PRICING
             ==================================================================== */}
-        <section id="seo-pricing" className="pr-section">
+        <section
+          id="seo-pricing"
+          className="pr-section"
+          aria-labelledby="seo-pricing-heading"
+        >
           <div className="container">
             <div className="pr-sec-header text-center">
               <span className="pr-eyebrow">SECTION 07 · SEO PACKAGES</span>
-              <h2>
+              <h2 id="seo-pricing-heading">
                 Search Engine{" "}
                 <span className="text-purple-gradient">
                   Optimization Pricing
@@ -941,7 +1118,7 @@ function Pricing() {
                 ))}
               </div>
               <p className="pr-footnote-inline">
-                * We follow transparent, white-hat SEO practices and do not
+                - We follow transparent, white-hat SEO practices and do not
                 make unrealistic promises of fixed #1 Google rankings.
               </p>
             </div>
@@ -951,7 +1128,7 @@ function Pricing() {
         {/* ====================================================================
             CATEGORIES 7 & 8: GRAPHIC / UI-UX & BUSINESS AUTOMATION PRICING
             ==================================================================== */}
-        <section className="pr-section">
+        <section className="pr-section" aria-label="Design and automation pricing">
           <div className="container">
             <div className="pr-grid-2">
               {EXTRA_CATEGORY_PACKAGES.map((group) => (
@@ -984,14 +1161,18 @@ function Pricing() {
         {/* ====================================================================
             SECTION 8. BUILD YOUR CUSTOM SOLUTION (INTERACTIVE PLANNER)
             ==================================================================== */}
-        <section id="build-custom-solution" className="pr-section">
+        <section
+          id="build-custom-solution"
+          className="pr-section"
+          aria-labelledby="planner-heading"
+        >
           <div className="container">
             <div className="planner-container">
               <div className="pr-sec-header text-center">
                 <span className="pr-eyebrow">
                   SECTION 08 · INTERACTIVE REQUIREMENT PLANNER
                 </span>
-                <h2>
+                <h2 id="planner-heading">
                   Build Your{" "}
                   <span className="text-orange">Custom Solution</span>
                 </h2>
@@ -1005,9 +1186,9 @@ function Pricing() {
               <form onSubmit={handlePlannerSubmit} className="planner-form">
                 {/* 1. Select Your Service */}
                 <div className="planner-group">
-                  <label className="planner-label">
+                  <span className="planner-label">
                     1. Select Your Service
-                  </label>
+                  </span>
                   <div className="planner-options-wrap">
                     {PLANNER_SERVICES.map((srv) => (
                       <button
@@ -1028,7 +1209,7 @@ function Pricing() {
 
                 {/* 2. Business Type */}
                 <div className="planner-group">
-                  <label className="planner-label">2. Business Type</label>
+                  <span className="planner-label">2. Business Type</span>
                   <div className="planner-options-wrap">
                     {PLANNER_BUSINESS_TYPES.map((type) => (
                       <button
@@ -1049,7 +1230,7 @@ function Pricing() {
 
                 {/* 3. Approximate Budget */}
                 <div className="planner-group">
-                  <label className="planner-label">3. Approximate Budget</label>
+                  <span className="planner-label">3. Approximate Budget</span>
                   <div className="planner-options-wrap">
                     {PLANNER_BUDGETS.map((b) => (
                       <button
@@ -1070,7 +1251,7 @@ function Pricing() {
 
                 {/* 4. Expected Timeline */}
                 <div className="planner-group">
-                  <label className="planner-label">4. Expected Timeline</label>
+                  <span className="planner-label">4. Expected Timeline</span>
                   <div className="planner-options-wrap">
                     {PLANNER_TIMELINES.map((t) => (
                       <button
@@ -1091,9 +1272,9 @@ function Pricing() {
 
                 {/* 5. Required Features */}
                 <div className="planner-group">
-                  <label className="planner-label">
+                  <span className="planner-label">
                     5. Required Features (Select all that apply)
-                  </label>
+                  </span>
                   <div className="planner-options-wrap">
                     {PLANNER_FEATURES.map((feat) => {
                       const isChecked = planner.features.includes(feat);
@@ -1135,7 +1316,7 @@ function Pricing() {
 
                 <div className="planner-footer">
                   <p className="planner-disclaimer">
-                    * Note: This is a requirement planner to help our team
+                    - Note: This is a requirement planner to help our team
                     prepare an accurate proposal—not a final automated price
                     calculator or binding order submission.
                   </p>
@@ -1151,11 +1332,15 @@ function Pricing() {
         {/* ====================================================================
             SECTION 9. ADD-ON SERVICES
             ==================================================================== */}
-        <section id="addons" className="pr-section">
+        <section
+          id="addons"
+          className="pr-section"
+          aria-labelledby="addons-heading"
+        >
           <div className="container">
             <div className="pr-sec-header text-center">
               <span className="pr-eyebrow">SECTION 09 · ADD-ON SERVICES</span>
-              <h2>
+              <h2 id="addons-heading">
                 Flexible{" "}
                 <span className="text-purple-gradient">Add-On Modules</span>
               </h2>
@@ -1179,12 +1364,17 @@ function Pricing() {
         {/* ====================================================================
             SECTION 10. PRICING COMPARISON TABLE
             ==================================================================== */}
-        <section id="comparison" className="pr-section">
+        <section
+          id="comparison"
+          className="pr-section"
+          aria-labelledby="comparison-heading"
+        >
           <div className="container">
             <div className="pr-sec-header text-center">
               <span className="pr-eyebrow">SECTION 10 · PLAN COMPARISON</span>
-              <h2>
-                Compare <span className="text-orange">Starter, Growth &amp; Premium</span>
+              <h2 id="comparison-heading">
+                Compare{" "}
+                <span className="text-orange">Starter, Growth &amp; Premium</span>
               </h2>
             </div>
 
@@ -1216,13 +1406,17 @@ function Pricing() {
         {/* ====================================================================
             SECTION 11. WHY OUR PRICING IS DIFFERENT
             ==================================================================== */}
-        <section id="why-different" className="pr-section">
+        <section
+          id="why-different"
+          className="pr-section"
+          aria-labelledby="why-different-heading"
+        >
           <div className="container">
             <div className="pr-sec-header text-center">
               <span className="pr-eyebrow">
                 SECTION 11 · WHY OUR PRICING IS DIFFERENT
               </span>
-              <h2>
+              <h2 id="why-different-heading">
                 Built Around Value,{" "}
                 <span className="text-purple-gradient">Not Agency Bloat</span>
               </h2>
@@ -1242,11 +1436,15 @@ function Pricing() {
         {/* ====================================================================
             SECTION 12. FREQUENTLY ASKED QUESTIONS (10 QUESTIONS)
             ==================================================================== */}
-        <section id="pricing-faq" className="pr-section">
+        <section
+          id="pricing-faq"
+          className="pr-section"
+          aria-labelledby="pricing-faq-heading"
+        >
           <div className="container pr-faq-container">
             <div className="pr-sec-header text-center">
               <span className="pr-eyebrow">SECTION 12 · PRICING FAQs</span>
-              <h2>
+              <h2 id="pricing-faq-heading">
                 Frequently Asked{" "}
                 <span className="text-orange">Pricing Questions</span>
               </h2>
@@ -1286,11 +1484,11 @@ function Pricing() {
         {/* ====================================================================
             SECTION 13. FINAL CTA
             ==================================================================== */}
-        <section className="pr-final-cta">
+        <section className="pr-final-cta" aria-labelledby="pricing-cta-heading">
           <div className="container">
             <div className="pr-cta-box">
               <span className="pr-eyebrow">SECTION 13 · CUSTOM PROPOSAL</span>
-              <h2>
+              <h2 id="pricing-cta-heading">
                 Have a Unique{" "}
                 <span className="text-orange">Business Requirement?</span>
               </h2>

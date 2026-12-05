@@ -1,8 +1,68 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Logo from "./Logo";
 import { navItems, legalLinks } from "./navConfig";
 import "./Header.css";
+
+const BASE_SITE_URL = "https://inalgotechnologies.vercel.app/";
+
+function buildNavigationSchema(items) {
+  const elements = [];
+  let position = 1;
+
+  for (const item of items) {
+    if (item.path) {
+      elements.push({
+        "@type": "SiteNavigationElement",
+        position: position++,
+        name: item.label,
+        url: `${BASE_SITE_URL}${item.path}`,
+      });
+    }
+
+    if (Array.isArray(item.children)) {
+      for (const child of item.children) {
+        if (!child.path) continue;
+        elements.push({
+          "@type": "SiteNavigationElement",
+          position: position++,
+          name: child.label,
+          ...(child.desc ? { description: child.desc } : {}),
+          url: `${BASE_SITE_URL}${child.path}`,
+        });
+      }
+    }
+  }
+
+  elements.push(
+    {
+      "@type": "SiteNavigationElement",
+      position: position++,
+      name: "Sign In",
+      url: `${BASE_SITE_URL}/signin`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      position: position++,
+      name: "Get a Quote",
+      url: `${BASE_SITE_URL}/get-a-quote`,
+    }
+  );
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${BASE_SITE_URL}/#organization`,
+        name: "Inalgo Technologies Private Limited",
+        alternateName: ["Inalgo Technologies", "Inalgo"],
+        url: `${BASE_SITE_URL}/`,
+      },
+      ...elements,
+    ],
+  };
+}
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -10,6 +70,11 @@ function Header() {
   const [mobileExpanded, setMobileExpanded] = useState({});
   const location = useLocation();
   const navRef = useRef(null);
+
+  const navSchemaJson = useMemo(
+    () => JSON.stringify(buildNavigationSchema(navItems || [])),
+    []
+  );
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -29,7 +94,7 @@ function Header() {
 
   // Check if current route matches item or any of its children
   const isItemActive = (item) => {
-    if (location.pathname === item.path) return true;
+    if (item.path && location.pathname === item.path) return true;
     if (item.children) {
       return item.children.some((child) => location.pathname === child.path);
     }
@@ -84,11 +149,31 @@ function Header() {
 
   return (
     <>
-      <header className="floating-header" ref={navRef}>
-        <nav className="floating-navbar" aria-label="Main navigation">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: navSchemaJson }}
+      />
+
+      <header
+        className="floating-header"
+        ref={navRef}
+        itemScope
+        itemType="https://schema.org/WPHeader"
+      >
+        <nav
+          className="floating-navbar"
+          aria-label="Main navigation"
+          itemScope
+          itemType="https://schema.org/SiteNavigationElement"
+        >
           {/* Logo */}
           <div className="navbar-brand">
-            <Link to="/" onClick={closeMenu} aria-label="Go to homepage">
+            <Link
+              to="/"
+              onClick={closeMenu}
+              aria-label="Inalgo Technologies home"
+              aria-current={location.pathname === "/" ? "page" : undefined}
+            >
               <Logo />
             </Link>
           </div>
@@ -235,6 +320,9 @@ function Header() {
                 to="/get-a-quote"
                 className="mobile-cta-btn"
                 onClick={closeMenu}
+                aria-current={
+                  location.pathname === "/get-a-quote" ? "page" : undefined
+                }
               >
                 <span>Get a Quote</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -250,6 +338,9 @@ function Header() {
                     to={legal.path}
                     onClick={closeMenu}
                     className="mobile-legal-item"
+                    aria-current={
+                      location.pathname === legal.path ? "page" : undefined
+                    }
                   >
                     {legal.label}
                   </Link>
@@ -260,11 +351,21 @@ function Header() {
 
           {/* Desktop Action Buttons */}
           <div className="navbar-actions">
-            <Link to="/signin" className="signin-text-link">
+            <Link
+              to="/signin"
+              className="signin-text-link"
+              aria-current={location.pathname === "/signin" ? "page" : undefined}
+            >
               Sign In
             </Link>
 
-            <Link to="/get-a-quote" className="quote-btn">
+            <Link
+              to="/get-a-quote"
+              className="quote-btn"
+              aria-current={
+                location.pathname === "/get-a-quote" ? "page" : undefined
+              }
+            >
               <span>Get a Quote</span>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h14" />

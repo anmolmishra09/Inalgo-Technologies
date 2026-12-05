@@ -41,6 +41,9 @@ import ForgotPassword from "./pages/ForgotPassword";
 
 // Legal Pages
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Terms from "./pages/Terms";
+import RefundPolicy from "./pages/RefundPolicy";
+import Disclaimer from "./pages/Disclaimer";
 
 // AI Assistant Page
 import Agent from "./pages/Agent";
@@ -132,9 +135,9 @@ function AppLayout() {
 
           {/* Legal Pages */}
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/terms" element={<PrivacyPolicy />} />
-          <Route path="/refund-policy" element={<PrivacyPolicy />} />
-          <Route path="/disclaimer" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/refund-policy" element={<RefundPolicy />} />
+          <Route path="/disclaimer" element={<Disclaimer />} />
 
           {/* Authentication */}
           <Route path="/signin" element={<SignIn />} />

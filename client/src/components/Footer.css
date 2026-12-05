@@ -92,6 +92,7 @@
 }
 
 .footer-contact-list {
+  font-style: normal;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -248,34 +249,7 @@ a.footer-contact-item:hover {
   gap: 10px;
 }
 
-/* ==========================================================================
-   OVERSIZED BACKGROUND WATERMARK
-   ========================================================================== */
 
-.footer-bottom-brand {
-  margin-top: 2.5rem;
-  overflow: hidden;
-  user-select: none;
-}
-
-.footer-brand-large {
-  margin: 0;
-  text-align: center;
-  font-family: var(--font-heading, "Space Grotesk", sans-serif);
-  font-size: clamp(3.5rem, 14vw, 11.5rem);
-  font-weight: 700;
-  line-height: 0.82;
-  letter-spacing: 0.08em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(245, 243, 240, 0.09);
-  background: linear-gradient(
-    180deg,
-    rgba(245, 243, 240, 0.06) 0%,
-    rgba(168, 139, 239, 0.02) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-}
 
 /* ==========================================================================
    COPYRIGHT & BOTTOM LEGAL BAR
@@ -316,8 +290,14 @@ a.footer-contact-item:hover {
 }
 
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS
+   ACCESSIBILITY & RESPONSIVE BREAKPOINTS
    ========================================================================== */
+
+.footer a:focus-visible {
+  outline: 2px solid #ff7829;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
 
 @media (max-width: 1024px) {
   .footer {
