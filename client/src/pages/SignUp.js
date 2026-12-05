@@ -11,7 +11,11 @@ function SignUp() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [agreedTerms, setAgreedTerms] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
-  const [statusMessage, setStatusMessage] = useState({ type: "", text: "" });
+
+  const [statusMessage, setStatusMessage] = useState({
+    type: "",
+    text: "",
+  });
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -20,25 +24,31 @@ function SignUp() {
     confirmPassword: "",
   });
 
+  // Handle Input Changes
   const handleChange = (e) => {
     const { name, value } = e.target;
+
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
+
     if (statusMessage.text) {
-      setStatusMessage({ type: "", text: "" });
+      setStatusMessage({
+        type: "",
+        text: "",
+      });
     }
   };
-
-  const handleSubmit = (e) => {
+    // Email Signup - Backend Integration
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setStatusMessage({ type: "", text: "" });
 
-    if (formData.password.length < 6) {
+    if (formData.password.length < 8) {
       setStatusMessage({
         type: "error",
-        text: "Password must be at least 6 characters long.",
+        text: "Password must contain at least 8 characters.",
       });
       return;
     }
@@ -46,7 +56,7 @@ function SignUp() {
     if (formData.password !== formData.confirmPassword) {
       setStatusMessage({
         type: "error",
-        text: "Passwords do not match. Please re-enter and try again.",
+        text: "Passwords do not match.",
       });
       return;
     }
@@ -54,38 +64,63 @@ function SignUp() {
     if (!agreedTerms) {
       setStatusMessage({
         type: "error",
-        text: "Please agree to the Terms & Privacy Policy to continue.",
+        text: "Please accept the Terms & Privacy Policy.",
       });
       return;
     }
 
     setIsLoading(true);
 
-    // Store pending registration data for OTP verification / local session
-    sessionStorage.setItem(
-      "inalgo_pending_signup",
-      JSON.stringify({
-        name: formData.fullName.trim(),
-        email: formData.email.trim(),
-        createdAt: new Date().toISOString(),
-      })
-    );
+    try {
+      const response = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          fullName: formData.fullName.trim(),
+          email: formData.email.trim(),
+          password: formData.password,
+        }),
+      });
 
-    setStatusMessage({
-      type: "success",
-      text: "Account created! Redirecting to verification...",
-    });
+      const data = await response.json();
 
-    window.setTimeout(() => {
+      if (!response.ok) {
+        throw new Error(data.message || "Registration failed");
+      }
+
+      localStorage.setItem("inalgo_token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      setStatusMessage({
+        type: "success",
+        text: "Account created successfully!",
+      });
+
+      navigate("/");
+
+    } catch (error) {
+      console.error("Signup Error:", error);
+
+      setStatusMessage({
+        type: "error",
+        text: error.message || "Registration failed",
+      });
+
+    } finally {
       setIsLoading(false);
-      navigate("/otp-verification");
-    }, 800);
+    }
   };
-
+    // Google Signup
   const handleGoogleSignup = useGoogleLogin({
     onSuccess: async (tokenResponse) => {
       setIsLoading(true);
-      setStatusMessage({ type: "", text: "" });
+
+      setStatusMessage({
+        type: "",
+        text: "",
+      });
 
       try {
         const userInfo = await fetch(
@@ -96,6 +131,12 @@ function SignUp() {
             },
           }
         );
+
+        if (!userInfo.ok) {
+          throw new Error(
+            "Unable to retrieve Google account information."
+          );
+        }
 
         const userData = await userInfo.json();
 
@@ -118,19 +159,28 @@ function SignUp() {
           setIsLoading(false);
           navigate("/");
         }, 800);
+
       } catch (error) {
+        console.error("Google Signup Error:", error);
+
         setIsLoading(false);
+
         setStatusMessage({
           type: "error",
-          text: "Failed to complete Google sign-up. Please try again.",
+          text:
+            error.message ||
+            "Failed to complete Google sign-up. Please try again.",
         });
       }
     },
+
     onError: () => {
       setIsLoading(false);
+
       setStatusMessage({
         type: "error",
-        text: "Google sign-up was cancelled or failed. Please try again.",
+        text:
+          "Google sign-up was cancelled or failed. Please try again.",
       });
     },
   });
@@ -163,8 +213,10 @@ function SignUp() {
         <div className="signup-grid-bg" aria-hidden="true" />
 
         <div className="signup-shell">
-          {/* Left Side: Brand Onboarding Overview */}
+
+          {/* Left Side */}
           <aside className="signup-showcase">
+
             <span className="signup-pill">
               <span className="signup-dot" aria-hidden="true" />
               <span>START YOUR DIGITAL JOURNEY</span>
@@ -172,7 +224,9 @@ function SignUp() {
 
             <h1>
               Build &amp; Scale With{" "}
-              <span className="text-orange">Inalgo Technologies.</span>
+              <span className="text-orange">
+                Inalgo Technologies.
+              </span>
             </h1>
 
             <p className="signup-showcase-lead">
@@ -182,11 +236,14 @@ function SignUp() {
             </p>
 
             <div className="signup-highlights">
+
               <div className="signup-highlight-item">
                 <span className="hi-code">01</span>
                 <div>
                   <strong>Fast Proposal &amp; Roadmap</strong>
-                  <p>Get structured estimates for websites, apps, CRM, and SEO.</p>
+                  <p>
+                    Get structured estimates for websites, apps, CRM, and SEO.
+                  </p>
                 </div>
               </div>
 
@@ -194,7 +251,9 @@ function SignUp() {
                 <span className="hi-code">02</span>
                 <div>
                   <strong>Transparent Milestones</strong>
-                  <p>Track design previews, sprint demos, and deployment updates.</p>
+                  <p>
+                    Track design previews, sprint demos, and deployment updates.
+                  </p>
                 </div>
               </div>
 
@@ -202,20 +261,30 @@ function SignUp() {
                 <span className="hi-code">03</span>
                 <div>
                   <strong>AI &amp; Product Suite Access</strong>
-                  <p>Explore BhaiAI, MILOZA, and ready-made business tools.</p>
+                  <p>
+                    Explore BhaiAI, MILOZA, and ready-made business tools.
+                  </p>
                 </div>
               </div>
+
             </div>
           </aside>
+                    {/* Right Side - Signup Form */}
+          <section
+            className="signup-card-wrapper"
+            aria-label="Sign up form"
+          >
+            <form
+              className="signup-glass-card"
+              onSubmit={handleSubmit}
+            >
 
-          {/* Right Side: Glassmorphic Sign-Up Card */}
-          <section className="signup-card-wrapper" aria-label="Sign up form">
-            <form className="signup-glass-card" onSubmit={handleSubmit}>
               <div className="signup-card-header">
                 <h2>Create Account</h2>
                 <p>Get started in under a minute</p>
               </div>
 
+              {/* Google Signup */}
               <button
                 type="button"
                 className="google-signup-btn"
@@ -245,26 +314,33 @@ function SignUp() {
                     d="M12 23c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23Z"
                   />
                 </svg>
+
                 <span>Continue with Google</span>
               </button>
 
               <div className="signup-divider">
                 <span className="signup-divider-line" />
-                <span className="signup-divider-text">or sign up with email</span>
+                <span className="signup-divider-text">
+                  or sign up with email
+                </span>
                 <span className="signup-divider-line" />
               </div>
 
+              {/* Status Message */}
               {statusMessage.text && (
                 <div
                   className={`signup-alert ${statusMessage.type}`}
                   role="status"
+                  aria-live="polite"
                 >
                   {statusMessage.text}
                 </div>
               )}
 
+              {/* Full Name */}
               <div className="signup-field">
                 <label htmlFor="signup-name">Full Name</label>
+
                 <div className="signup-input-wrapper">
                   <svg
                     width="16"
@@ -278,6 +354,7 @@ function SignUp() {
                     <circle cx="12" cy="8" r="4" />
                     <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
                   </svg>
+
                   <input
                     id="signup-name"
                     type="text"
@@ -287,12 +364,15 @@ function SignUp() {
                     required
                     value={formData.fullName}
                     onChange={handleChange}
+                    disabled={isLoading}
                   />
                 </div>
               </div>
 
+              {/* Email */}
               <div className="signup-field">
                 <label htmlFor="signup-email">Email Address</label>
+
                 <div className="signup-input-wrapper">
                   <svg
                     width="16"
@@ -306,6 +386,7 @@ function SignUp() {
                     <rect x="2" y="4" width="20" height="16" rx="2" />
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                   </svg>
+
                   <input
                     id="signup-email"
                     type="email"
@@ -315,12 +396,15 @@ function SignUp() {
                     required
                     value={formData.email}
                     onChange={handleChange}
+                    disabled={isLoading}
                   />
                 </div>
               </div>
 
+              {/* Password */}
               <div className="signup-field">
                 <label htmlFor="signup-password">Password</label>
+
                 <div className="signup-input-wrapper">
                   <svg
                     width="16"
@@ -334,29 +418,42 @@ function SignUp() {
                     <rect x="3" y="11" width="18" height="11" rx="2" />
                     <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                   </svg>
+
                   <input
                     id="signup-password"
                     type={showPassword ? "text" : "password"}
                     name="password"
-                    placeholder="Create a password (min 6 chars)"
+                    placeholder="Create a password (min 8 chars)"
                     autoComplete="new-password"
                     required
+                    minLength={8}
                     value={formData.password}
                     onChange={handleChange}
+                    disabled={isLoading}
                   />
+
                   <button
                     type="button"
                     className="password-toggle-btn"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    onClick={() =>
+                      setShowPassword((prev) => !prev)
+                    }
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                    disabled={isLoading}
                   >
                     {showPassword ? "Hide" : "Show"}
                   </button>
                 </div>
               </div>
 
+              {/* Confirm Password */}
               <div className="signup-field">
-                <label htmlFor="signup-confirm">Confirm Password</label>
+                <label htmlFor="signup-confirm">
+                  Confirm Password
+                </label>
+
                 <div className="signup-input-wrapper">
                   <svg
                     width="16"
@@ -370,6 +467,7 @@ function SignUp() {
                     <rect x="3" y="11" width="18" height="11" rx="2" />
                     <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                   </svg>
+
                   <input
                     id="signup-confirm"
                     type={showConfirmPassword ? "text" : "password"}
@@ -377,52 +475,78 @@ function SignUp() {
                     placeholder="Re-enter your password"
                     autoComplete="new-password"
                     required
+                    minLength={8}
                     value={formData.confirmPassword}
                     onChange={handleChange}
+                    disabled={isLoading}
                   />
+
                   <button
                     type="button"
                     className="password-toggle-btn"
-                    onClick={() => setShowConfirmPassword((prev) => !prev)}
-                    aria-label={
-                      showConfirmPassword ? "Hide password" : "Show password"
+                    onClick={() =>
+                      setShowConfirmPassword((prev) => !prev)
                     }
+                    aria-label={
+                      showConfirmPassword
+                        ? "Hide password"
+                        : "Show password"
+                    }
+                    disabled={isLoading}
                   >
                     {showConfirmPassword ? "Hide" : "Show"}
                   </button>
                 </div>
               </div>
 
-              <label className="signup-terms-row" htmlFor="signup-terms">
+              {/* Terms and Privacy */}
+              <label
+                className="signup-terms-row"
+                htmlFor="signup-terms"
+              >
                 <input
                   id="signup-terms"
                   type="checkbox"
                   checked={agreedTerms}
-                  onChange={(e) => setAgreedTerms(e.target.checked)}
+                  onChange={(e) =>
+                    setAgreedTerms(e.target.checked)
+                  }
+                  disabled={isLoading}
                 />
+
                 <span>
                   I agree to the{" "}
-                  <Link to="/terms">Terms of Service</Link> &amp;{" "}
+                  <Link to="/terms">Terms of Service</Link>
+                  {" "}&amp;{" "}
                   <Link to="/privacy-policy">Privacy Policy</Link>
                 </span>
               </label>
 
+              {/* Submit */}
               <button
                 type="submit"
                 className="signup-submit-btn"
                 disabled={isLoading}
               >
-                {isLoading ? "Creating Account..." : "Create Account →"}
+                {isLoading
+                  ? "Creating Account..."
+                  : "Create Account →"}
               </button>
 
+              {/* Sign In */}
               <p className="signup-signin-text">
                 Already have an account?{" "}
-                <Link className="signup-signin-link" to="/signin">
+                <Link
+                  className="signup-signin-link"
+                  to="/signin"
+                >
                   Sign in
                 </Link>
               </p>
+
             </form>
           </section>
+
         </div>
       </main>
     </>

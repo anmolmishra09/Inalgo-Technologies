@@ -94,7 +94,13 @@ function Agent() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           question: userPrompt,
-          history: chatHistory.map((m) => ({ role: m.sender, content: m.text }))
+history: chatHistory
+  .filter((m) => m.sender === "user" || m.sender === "ai")
+  .slice(-20)
+  .map((m) => ({
+    role: m.sender === "ai" ? "assistant" : "user",
+    content: m.text
+  }))
         })
       });
 
