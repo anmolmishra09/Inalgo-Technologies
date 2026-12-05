@@ -38,3 +38,5 @@ coverage/
 .cache/
 
 server/target/
+.vercel
+.env*
