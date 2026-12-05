@@ -18,8 +18,8 @@ import ScrollProgress from "./components/ScrollProgress";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import OurServices from "./pages/OurServices";
-import Solutions from "./pages/Solutions";
 import ServiceDetail from "./pages/ServiceDetail";
+import Solutions from "./pages/Solutions";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
 import Technologies from "./pages/Technologies";
@@ -32,7 +32,6 @@ import Contact from "./pages/Contact";
 import Partners from "./pages/Partners";
 import Careers from "./pages/Careers";
 import Blog from "./pages/Blog";
-// import CaseStudies from "./pages/CaseStudies";
 
 // Auth Pages
 import SignIn from "./pages/SignIn";
@@ -52,7 +51,7 @@ const GOOGLE_CLIENT_ID =
 
 /* ==========================================================================
    ROUTE CONTROLLER:
-   - Resets scroll position on route change
+   - Resets scroll position on route change (unless navigating to a #hash)
    - Listens for global "inalgo:open-assistant" event to navigate to /agent
    ========================================================================== */
 function AppLayout() {
@@ -96,37 +95,38 @@ function AppLayout() {
 
           {/* Services Directory (Categories A–G) & Dynamic SEO Service Detail Pages */}
           <Route path="/services" element={<OurServices />} />
-          <Route path="/solutions" element={<Solutions />} />
           <Route path="/services/:slug" element={<ServiceDetail />} />
+
+          {/* Solutions */}
+          <Route path="/solutions" element={<Solutions />} />
+
+          {/* Products & Dynamic Product Detail Pages */}
           <Route path="/products" element={<Products />} />
           <Route path="/products/:slug" element={<ProductDetail />} />
+
+          {/* Technologies */}
           <Route path="/technologies" element={<Technologies />} />
 
+          {/* Industries & Dynamic Industry Detail Pages */}
           <Route path="/industries" element={<Industries />} />
-<Route path="/industries/:slug" element={<IndustryDetail />} />
+          <Route path="/industries/:slug" element={<IndustryDetail />} />
 
-
-
-<Route path="/portfoliopage" element={<PortfolioPage />} />
-<Route path="/process" element={<OurProcess />} />
-<Route path="/pricing" element={<Pricing />} />
-{/* <Route path="/case-studies" element={<PortfolioPage />} /> */}
-
-          {/* Navigation Routes from Header & Home */}
-          <Route path="/solutions" element={<OurServices />} />
-          <Route path="/products" element={<OurServices />} />
-          <Route path="/technologies" element={<OurServices />} />
-          <Route path="/industries" element={<OurServices />} />
-          <Route path="/process" element={<About />} />
+          {/* Portfolio & Case Studies */}
+          <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/portfoliopage" element={<PortfolioPage />} />
-          {/* <Route path="/case-studies" element={<CaseStudies />} /> */}
-          <Route path="/pricing" element={<OurServices />} />
-          <Route path="/faq" element={<OurServices />} />
+          <Route path="/case-studies" element={<PortfolioPage />} />
 
-          {/* Company, Resources & Lead Generation */}
+          {/* Process & Pricing */}
+          <Route path="/process" element={<OurProcess />} />
+          <Route path="/pricing" element={<Pricing />} />
+
+          {/* Company, Resources & FAQ */}
           <Route path="/blog" element={<Blog />} />
           <Route path="/partners" element={<Partners />} />
           <Route path="/careers" element={<Careers />} />
+          <Route path="/faq" element={<Pricing />} />
+
+          {/* Contact & Quote / Consultation */}
           <Route path="/contact" element={<Contact />} />
           <Route path="/get-a-quote" element={<Contact />} />
 
