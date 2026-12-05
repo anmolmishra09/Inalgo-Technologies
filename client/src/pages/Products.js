@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from "react";
+
+import React, { useCallback, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import CTASection from "../components/CTASection";
@@ -20,37 +21,48 @@ function Products() {
   const [activeTab, setActiveTab] = useState("All Products");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const filterList = (list) => {
-    const query = searchQuery.trim().toLowerCase();
-    if (!query) return list;
-    return list.filter((item) =>
-      [item.name, item.badge, item.tagline, item.introduction]
-        .join(" ")
-        .toLowerCase()
-        .includes(query)
-    );
-  };
+  // Filter products based on search query
+  const filterList = useCallback(
+    (list) => {
+      const query = searchQuery.trim().toLowerCase();
 
+      if (!query) return list;
+
+      return list.filter((item) =>
+        [item.name, item.badge, item.tagline, item.introduction]
+          .join(" ")
+          .toLowerCase()
+          .includes(query)
+      );
+    },
+    [searchQuery]
+  );
+
+  // Memoized filtered product lists
   const filteredFlagship = useMemo(
     () => filterList(FLAGSHIP_LIVE_PRODUCTS),
-    [searchQuery]
-  );
-  const filteredReadyMade = useMemo(
-    () => filterList(READY_MADE_PRODUCTS),
-    [searchQuery]
-  );
-  const filteredCustomBuilt = useMemo(
-    () => filterList(CUSTOM_BUILT_PRODUCTS),
-    [searchQuery]
+    [filterList]
   );
 
+  const filteredReadyMade = useMemo(
+    () => filterList(READY_MADE_PRODUCTS),
+    [filterList]
+  );
+
+  const filteredCustomBuilt = useMemo(
+    () => filterList(CUSTOM_BUILT_PRODUCTS),
+    [filterList]
+  );
+
+  // Determine which product sections should be displayed
   const showFlagship =
     (activeTab === "All Products" ||
       activeTab === "Flagship Live Products") &&
     filteredFlagship.length > 0;
 
   const showReadyMade =
-    (activeTab === "All Products" || activeTab === "Ready-Made Products") &&
+    (activeTab === "All Products" ||
+      activeTab === "Ready-Made Products") &&
     filteredReadyMade.length > 0;
 
   const showCustomBuilt =
@@ -68,8 +80,7 @@ function Products() {
         canonicalUrl="https://inalgotech.vercel.app/products"
         openGraph={{
           url: "https://inalgotech.vercel.app/products",
-          title:
-            "Products & Software Platforms | Inalgo Technologies",
+          title: "Products & Software Platforms | Inalgo Technologies",
           description:
             "Ready-to-deploy CRM, Billing, Inventory & Water Delivery software alongside custom-built ERP, SaaS, and AI platforms.",
           image: "https://inalgotech.vercel.app/logo.png",
@@ -77,13 +88,12 @@ function Products() {
       />
 
       <main className="products-page">
-        {/* ====================================================================
-            HERO SECTION
-            ==================================================================== */}
+        {/* HERO SECTION */}
         <section className="prod-hero">
           <div className="hero-radial-orange" aria-hidden="true" />
           <div className="hero-radial-purple" aria-hidden="true" />
           <div className="hero-grid" aria-hidden="true" />
+
           <div className="prod-watermark" aria-hidden="true">
             PRODUCTS
           </div>
@@ -96,7 +106,9 @@ function Products() {
 
             <h1>
               Scalable Software Products{" "}
-              <span className="text-orange">Built for Real Operations.</span>
+              <span className="text-orange">
+                Built for Real Operations.
+              </span>
             </h1>
 
             <p className="prod-lead">
@@ -124,6 +136,7 @@ function Products() {
             >
               {FILTER_TABS.map((tab) => {
                 const isActive = activeTab === tab;
+
                 return (
                   <button
                     key={tab}
@@ -141,21 +154,22 @@ function Products() {
           </div>
         </section>
 
-        {/* ====================================================================
-            PRODUCT CATALOG SECTIONS
-            ==================================================================== */}
+        {/* PRODUCT CATALOG SECTIONS */}
         <section className="prod-catalog-section">
           <div className="container">
             {hasAnyResults ? (
               <div className="prod-sections-stack">
-                {/* 0. LIVE FLAGSHIP PROJECTS */}
+
+                {/* FLAGSHIP LIVE PRODUCTS */}
                 {showFlagship && (
                   <div className="prod-group-block">
                     <div className="prod-group-header">
                       <span className="group-eyebrow">
                         FEATURED &amp; LIVE PLATFORMS
                       </span>
+
                       <h2>Flagship Products &amp; Industry Apps</h2>
+
                       <p>
                         Production platforms and specialized applications built
                         and deployed by Inalgo Technologies.
@@ -172,8 +186,11 @@ function Products() {
                             <span className="prod-badge orange">
                               {product.badge}
                             </span>
+
                             {product.liveUrl && (
-                              <span className="live-indicator">● LIVE</span>
+                              <span className="live-indicator">
+                                ● LIVE
+                              </span>
                             )}
                           </div>
 
@@ -183,8 +200,13 @@ function Products() {
                             </Link>
                           </h3>
 
-                          <p className="prod-tagline">{product.tagline}</p>
-                          <p className="prod-desc">{product.introduction}</p>
+                          <p className="prod-tagline">
+                            {product.tagline}
+                          </p>
+
+                          <p className="prod-desc">
+                            {product.introduction}
+                          </p>
 
                           <div className="prod-highlights">
                             {product.keyFeatures.slice(0, 3).map((feat) => (
@@ -220,12 +242,16 @@ function Products() {
                   </div>
                 )}
 
-                {/* 1. READY-MADE PRODUCTS */}
+                {/* READY-MADE PRODUCTS */}
                 {showReadyMade && (
                   <div className="prod-group-block">
                     <div className="prod-group-header">
-                      <span className="group-eyebrow">01 · FAST DEPLOYMENT</span>
+                      <span className="group-eyebrow">
+                        01 · FAST DEPLOYMENT
+                      </span>
+
                       <h2>Ready-Made Products</h2>
+
                       <p>
                         Pre-built, proven business software ready to configure
                         with your branding and launch in days.
@@ -234,11 +260,15 @@ function Products() {
 
                     <div className="prod-grid-3">
                       {filteredReadyMade.map((product, idx) => (
-                        <article key={product.slug} className="prod-card">
+                        <article
+                          key={product.slug}
+                          className="prod-card"
+                        >
                           <div className="prod-card-top">
                             <span className="prod-badge purple">
                               {product.badge}
                             </span>
+
                             <span className="prod-num">
                               0{idx + 1}
                             </span>
@@ -250,10 +280,15 @@ function Products() {
                             </Link>
                           </h3>
 
-                          <p className="prod-desc">{product.tagline}</p>
+                          <p className="prod-desc">
+                            {product.tagline}
+                          </p>
 
                           <div className="prod-meta-strip">
-                            <span>Setup: {product.dashboardPreview.kpis[0].value}</span>
+                            <span>
+                              Setup: {product.dashboardPreview.kpis[0].value}
+                            </span>
+
                             <strong>{product.pricing.starting}</strong>
                           </div>
 
@@ -279,14 +314,16 @@ function Products() {
                   </div>
                 )}
 
-                {/* 2. CUSTOM-BUILT PRODUCTS */}
+                {/* CUSTOM-BUILT PRODUCTS */}
                 {showCustomBuilt && (
                   <div className="prod-group-block">
                     <div className="prod-group-header">
                       <span className="group-eyebrow">
                         02 · TAILORED ARCHITECTURE
                       </span>
+
                       <h2>Custom-Built Products</h2>
+
                       <p>
                         End-to-end custom software, ERP, and SaaS platforms
                         engineered around your exact operational workflows.
@@ -295,11 +332,15 @@ function Products() {
 
                     <div className="prod-grid-3">
                       {filteredCustomBuilt.map((product, idx) => (
-                        <article key={product.slug} className="prod-card">
+                        <article
+                          key={product.slug}
+                          className="prod-card"
+                        >
                           <div className="prod-card-top">
                             <span className="prod-badge orange">
                               {product.badge}
                             </span>
+
                             <span className="prod-num">
                               0{idx + 1}
                             </span>
@@ -311,10 +352,15 @@ function Products() {
                             </Link>
                           </h3>
 
-                          <p className="prod-desc">{product.tagline}</p>
+                          <p className="prod-desc">
+                            {product.tagline}
+                          </p>
 
                           <div className="prod-meta-strip">
-                            <span>Timeline: {product.dashboardPreview.kpis[0].value}</span>
+                            <span>
+                              Timeline: {product.dashboardPreview.kpis[0].value}
+                            </span>
+
                             <strong>{product.pricing.starting}</strong>
                           </div>
 
@@ -339,11 +385,16 @@ function Products() {
                     </div>
                   </div>
                 )}
+
               </div>
             ) : (
               <div className="prod-empty">
                 <h3>No matching products found</h3>
-                <p>Try searching with another keyword or reset filters.</p>
+
+                <p>
+                  Try searching with another keyword or reset filters.
+                </p>
+
                 <button
                   type="button"
                   className="btn-orange-primary"
@@ -359,9 +410,7 @@ function Products() {
           </div>
         </section>
 
-        {/* ====================================================================
-            BOTTOM CTA
-            ==================================================================== */}
+        {/* BOTTOM CTA */}
         <CTASection
           badge="PRODUCT CONSULTATION"
           title="Want a Live Walkthrough or"
